@@ -21,13 +21,11 @@
 #                         MSVC on Windows when that kit and Visual Studio
 #                         are both installed)
 #   JOBS                  Parallel compile jobs
-#   ALLOW_MINGW_MISMATCH  Set to 1 to allow other compiler-major mismatches
-#                         (packaged runtime imports must still pass validation)
 #
 # Linux cross build needs:
 #   - Qt 6.12 MinGW 64-bit kit at $QT_ROOT/mingw_64
 #   - MinGW cross compiler (posix, seh): matching Qt's GCC version, or GCC 13
-#     with the bundled mingw_libstdcxx_compat.cpp compatibility marker
+#     with the bundled compatibility marker for Qt's GCC 15 runtime
 #     and binutils-mingw-w64-x86-64; override compiler with MINGW_CXX
 #   - wine (windeployqt.exe is a Windows program)
 #
@@ -331,11 +329,9 @@ Linux cross builds need three things:
 
   2. MinGW cross compiler, posix threads, SEH exceptions.
      Check QT_GCC_*_VERSION in the kit's mkspecs/qconfig.pri
-     (Qt 6.12.0 uses GCC 15.1). GCC 13 is also supported via the
-     bundled compatibility marker, with runtime entry-point validation:
-       sudo apt install g++-mingw-w64-x86-64 binutils-mingw-w64-x86-64
-       sudo update-alternatives --set x86_64-w64-mingw32-g++ /usr/bin/x86_64-w64-mingw32-g++-posix
-       sudo update-alternatives --set x86_64-w64-mingw32-gcc /usr/bin/x86_64-w64-mingw32-gcc-posix
+      (Qt 6.12.0 uses GCC 15.1). GCC 13 is supported with the bundled
+      compatibility marker and packaged runtime entry-point validation.
+      Set MINGW_CXX to the installed posix/SEH compiler.
 
   3. 64-bit Wine, used to run windeployqt.exe (the 32-bit wine package cannot):
        sudo apt install wine64
@@ -538,31 +534,28 @@ check_mingw_compiler() {
     qt_patch="$(sed -n 's/^QT_GCC_PATCH_VERSION[[:space:]]*=[[:space:]]*\([0-9]*\).*/\1/p' "$config")"
     [[ -n "$qt_major" && -n "$qt_minor" && -n "$qt_patch" ]] || die "Cannot determine Qt's GCC version from $config"
     qt_compiler="$qt_major.$qt_minor.$qt_patch"
-    version="$("$CXX" -dumpversion)"
-    # Debian's MinGW reports "13-posix" rather than "13.2.0".
+    version="$("$CXX" -dumpfullversion -dumpversion)"
     major="${version%%[^0-9]*}"
     thread_model="$("$CXX" -v 2>&1 | sed -n 's/^Thread model:[[:space:]]*//p' || true)"
     thread_model="${thread_model%%$'\n'*}"
     if [[ "$thread_model" == "win32" ]]; then
         die "MinGW is using the win32 thread model. Qt needs posix threads. On Debian/Ubuntu: sudo update-alternatives --set x86_64-w64-mingw32-g++ /usr/bin/x86_64-w64-mingw32-g++-posix && sudo update-alternatives --set x86_64-w64-mingw32-gcc /usr/bin/x86_64-w64-mingw32-gcc-posix"
     fi
-    if [[ -n "$thread_model" && "$thread_model" != "posix" ]]; then
-        echo "WARNING: MinGW thread model is '$thread_model' (Qt expects posix)."
+    if [[ "$thread_model" != "posix" ]]; then
+        die "MinGW thread model is '$thread_model' (Qt expects posix)."
     fi
     local defines
     defines="$(printf '\n' | "$CXX" -dM -E - || true)"
     case "$defines" in
         *__SEH__*) ;;
-        *) echo "WARNING: MinGW is not using SEH exceptions. Qt 6.12 MinGW builds use posix/seh." ;;
+        *) die "MinGW is not using SEH exceptions. Qt 6.12 MinGW builds use posix/seh." ;;
     esac
-    if [[ "$major" != "$qt_major" && "$major" != "13" && "${ALLOW_MINGW_MISMATCH:-}" != "1" ]]; then
-        die "MinGW $version does not match this Qt kit (GCC $qt_compiler posix/seh). Set MINGW_CXX to a matching compiler. Mixing these runtimes can cause Windows 'Entry Point Not Found' errors."
-    fi
     if [[ "$version" != "$qt_compiler" ]]; then
-        echo "WARNING: This Qt kit uses GCC $qt_compiler. This compiler reports $version."
-        echo "         The package uses Qt's C++ runtime; imported runtime symbols will be checked."
-        if [[ "$major" == "13" ]]; then
-            echo "         GCC 13 uses the bundled MinGW libstdc++ compatibility marker."
+        if [[ "$major" == "13" && "$qt_major" == "15" ]]; then
+            echo "WARNING: Using GCC 13 compatibility marker with Qt's GCC $qt_compiler runtime."
+            echo "         Packaged runtime entry points must pass validation."
+        else
+            die "MinGW $version does not match this Qt kit (GCC $qt_compiler posix/seh). Set MINGW_CXX to a matching compiler."
         fi
     fi
 }
@@ -824,36 +817,28 @@ run_windeployqt() {
     fi
 }
 
-# Qt 6.12 looks up plugins in <exe>/plugins when Qt6Core.dll sits beside the
-# executable, and also in <exe>/<category> via the application directory.
-# windeployqt fills the second layout and may leave a qt.conf that points
-# elsewhere. Keep both layouts and overwrite qt.conf to match.
+# Normalize deployment to <exe>/<category>, the standard windeployqt layout.
+# main.cpp explicitly anchors Qt's plugin search to the executable directory.
 publish_qt_plugins() {
-    local name plugins_value="."
+    local name
     for name in platforms imageformats iconengines styles multimedia tls \
         networkinformation generic platforminputcontexts
     do
-        if [[ -d "$PACKAGE_DIR/$name" && ! -d "$PACKAGE_DIR/plugins/$name" ]]; then
-            mkdir -p "$PACKAGE_DIR/plugins"
-            cp -a "$PACKAGE_DIR/$name" "$PACKAGE_DIR/plugins/$name"
-            echo "  mirrored $name into plugins/"
-        elif [[ -d "$PACKAGE_DIR/plugins/$name" && ! -d "$PACKAGE_DIR/$name" ]]; then
-            cp -a "$PACKAGE_DIR/plugins/$name" "$PACKAGE_DIR/$name"
-            echo "  mirrored $name next to the executable"
+        if [[ -d "$PACKAGE_DIR/plugins/$name" ]]; then
+            mkdir -p "$PACKAGE_DIR/$name"
+            cp -a "$PACKAGE_DIR/plugins/$name/." "$PACKAGE_DIR/$name/"
+            rm -rf "$PACKAGE_DIR/plugins/$name"
         fi
     done
-    if [[ -f "$PACKAGE_DIR/plugins/platforms/qwindows.dll" && ! -f "$PACKAGE_DIR/platforms/qwindows.dll" ]]; then
-        plugins_value="plugins"
-    fi
     cat > "$PACKAGE_DIR/qt.conf" <<EOF
 [Paths]
 Prefix=.
-Plugins=${plugins_value}
+Plugins=.
 QmlImports=qml
 Translations=translations
 EOF
-    echo "  wrote qt.conf (Plugins=${plugins_value})"
-    [[ -f "$PACKAGE_DIR/platforms/qwindows.dll" || -f "$PACKAGE_DIR/plugins/platforms/qwindows.dll" ]] || \
+    echo "  wrote qt.conf (Plugins=.)"
+    [[ -f "$PACKAGE_DIR/platforms/qwindows.dll" ]] || \
         die "Package is missing platforms/qwindows.dll"
 }
 
@@ -1121,7 +1106,7 @@ Version $VERSION
 Run SingingLessonsTrainer.exe in this folder.
 Keep the folder writable: settings.ini, statistics.json, and data\\records
 are stored in this folder. Reference templates are in data\\patterns.
-Leave qt.conf, the DLL files, and the qml, plugins, platforms,
+Leave qt.conf, the DLL files, and the qml, platforms,
 imageformats, and multimedia folders next to the program.
 
 $runtime_note

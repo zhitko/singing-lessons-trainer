@@ -101,10 +101,9 @@ static void extractAndroidAssets()
 #endif // Q_OS_ANDROID
 
 #ifdef Q_OS_WIN
-// windeployqt places qwindows.dll in platforms\ next to the executable.
-// Qt 6.12's relocatable prefix looks in plugins\ instead, and a qt.conf
-// Prefix of "." can be resolved from the working directory. Point the
-// loader at the folder that actually contains the platform plugin.
+// Use the standard windeployqt layout, anchored to the executable rather
+// than the working directory. Configure Qt directly instead of changing
+// process-wide DLL search rules or Qt environment variables.
 static bool prepareWindowsQtPlugins()
 {
     wchar_t buffer[32768];
@@ -114,47 +113,22 @@ static bool prepareWindowsQtPlugins()
 
     const QString exeDir = QFileInfo(QString::fromWCharArray(buffer, int(length))).absolutePath();
     const QDir dir(exeDir);
-    const auto native = [](const QString& path) {
-        return QDir::toNativeSeparators(path);
-    };
-    const QString exeNative = native(exeDir);
-    SetDllDirectoryW(reinterpret_cast<const wchar_t*>(exeNative.utf16()));
-
-    QString platformDir;
-    if (QFileInfo::exists(dir.filePath(QStringLiteral("platforms/qwindows.dll"))))
-        platformDir = dir.filePath(QStringLiteral("platforms"));
-    else if (QFileInfo::exists(dir.filePath(QStringLiteral("plugins/platforms/qwindows.dll"))))
-        platformDir = dir.filePath(QStringLiteral("plugins/platforms"));
-
     const bool bundledQt = QFileInfo::exists(dir.filePath(QStringLiteral("Qt6Core.dll")));
-    if (platformDir.isEmpty()) {
-        if (!bundledQt)
-            return true;
+    if (!bundledQt)
+        return true;
+
+    if (!QFileInfo::exists(dir.filePath(QStringLiteral("platforms/qwindows.dll")))) {
         MessageBoxW(nullptr,
             L"Singing Lessons Trainer cannot start because platforms\\qwindows.dll "
             L"was not found next to SingingLessonsTrainer.exe.\n\n"
             L"Unzip the whole package into a folder and run the program from that folder. "
-            L"Leave the DLL files and the platforms, plugins, and qml folders beside the program.",
+             L"Leave the DLL files and the platforms and qml folders beside the program.",
             L"SingingLessonsTrainer",
             MB_OK | MB_ICONERROR);
         return false;
     }
 
-    const QString platformNative = native(platformDir);
-    const QString pluginRootNative = native(QFileInfo(platformDir).absolutePath());
-    SetEnvironmentVariableW(L"QT_QPA_PLATFORM_PLUGIN_PATH",
-        reinterpret_cast<const wchar_t*>(platformNative.utf16()));
-    SetEnvironmentVariableW(L"QT_PLUGIN_PATH",
-        reinterpret_cast<const wchar_t*>(pluginRootNative.utf16()));
-
-    const QString qmlDir = dir.filePath(QStringLiteral("qml"));
-    if (QFileInfo::exists(qmlDir + QStringLiteral("/QtQuick/qmldir"))) {
-        const QString qmlNative = native(qmlDir);
-        SetEnvironmentVariableW(L"QML_IMPORT_PATH",
-            reinterpret_cast<const wchar_t*>(qmlNative.utf16()));
-        SetEnvironmentVariableW(L"QML2_IMPORT_PATH",
-            reinterpret_cast<const wchar_t*>(qmlNative.utf16()));
-    }
+    QCoreApplication::setLibraryPaths({exeDir});
     return true;
 }
 #endif
@@ -230,6 +204,11 @@ int main(int argc, char* argv[])
     qmlRegisterSingletonType<QmlLogger>("by.intontrainer.logger", 1, 0, "QmlLogger", &QmlLogger::create);
 
     QQmlApplicationEngine engine;
+#ifdef Q_OS_WIN
+    const QString qmlDir = QDir(QCoreApplication::applicationDirPath()).filePath(QStringLiteral("qml"));
+    if (QFileInfo::exists(qmlDir + QStringLiteral("/QtQuick/qmldir")))
+        engine.addImportPath(qmlDir);
+#endif
     QObject::connect(
         &engine,
         &QQmlApplicationEngine::objectCreationFailed,

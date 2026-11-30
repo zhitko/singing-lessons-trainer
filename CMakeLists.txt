@@ -17,6 +17,36 @@ set(CMAKE_CXX_STANDARD 17)
 
 find_package(Qt6 6.12 REQUIRED COMPONENTS Quick Multimedia LinguistTools)
 
+# Check MinGW versions, allowing the GCC 13 compatibility marker used with
+# Qt's GCC 15 runtime. Packaging also validates imported runtime entry points.
+if(MINGW)
+    get_target_property(QT_CORE_INCLUDE_DIRS Qt6::Core INTERFACE_INCLUDE_DIRECTORIES)
+    find_file(QT_MINGW_COMPILER_CONFIG qconfig.pri
+        PATHS ${QT_CORE_INCLUDE_DIRS}
+        PATH_SUFFIXES ../mkspecs ../../mkspecs
+        NO_DEFAULT_PATH)
+    if(NOT QT_MINGW_COMPILER_CONFIG)
+        message(FATAL_ERROR "Cannot locate Qt's mkspecs/qconfig.pri to validate MinGW")
+    endif()
+    foreach(part MAJOR MINOR PATCH)
+        file(STRINGS "${QT_MINGW_COMPILER_CONFIG}" qt_gcc_line
+            REGEX "^QT_GCC_${part}_VERSION[ \t]*=")
+        string(REGEX REPLACE ".*=[ \t]*([0-9]+).*" "\\1" qt_gcc_${part} "${qt_gcc_line}")
+    endforeach()
+    set(qt_gcc_version "${qt_gcc_MAJOR}.${qt_gcc_MINOR}.${qt_gcc_PATCH}")
+    if(NOT CMAKE_CXX_COMPILER_VERSION VERSION_EQUAL qt_gcc_version)
+        if(CMAKE_CXX_COMPILER_ID STREQUAL "GNU"
+                AND CMAKE_CXX_COMPILER_VERSION VERSION_GREATER_EQUAL 13
+                AND CMAKE_CXX_COMPILER_VERSION VERSION_LESS 14
+                AND qt_gcc_MAJOR STREQUAL "15")
+            message(WARNING "Using GCC 13 compatibility marker with Qt's GCC ${qt_gcc_version} runtime. Package with scripts/build_windows.sh to validate runtime entry points.")
+        else()
+        message(FATAL_ERROR
+            "MinGW ${CMAKE_CXX_COMPILER_VERSION} does not match Qt's GCC ${qt_gcc_version}. Use a matching compiler and a fresh build directory.")
+        endif()
+    endif()
+endif()
+
 # ---------------------------------------------------------------------------
 # OpenMP: on Android the NDK ships libomp (clang runtime) but CMake's
 # FindOpenMP won't discover it automatically when cross-compiling.
@@ -260,6 +290,10 @@ qt_add_translations(appsinging-lessons-trainer
 
 if(WIN32)
     target_sources(appsinging-lessons-trainer PRIVATE res/icons/intontrainer.rc)
+    configure_file(packaging/windows-version.rc.in
+        "${CMAKE_CURRENT_BINARY_DIR}/windows-version.rc" @ONLY)
+    target_sources(appsinging-lessons-trainer PRIVATE
+        "${CMAKE_CURRENT_BINARY_DIR}/windows-version.rc")
 endif()
 
 if(APPLE)
@@ -365,6 +399,7 @@ if(BUILD_TESTING AND NOT ANDROID)
 
     add_executable(scoring_regression
         tests/scoring/scoring_regression.cpp
+        src/mingw_libstdcxx_compat.cpp
         src/api/analysisapi.cpp
         src/api/wavfileapi.cpp
         src/api/helpers/settings.cpp
@@ -380,7 +415,6 @@ if(BUILD_TESTING AND NOT ANDROID)
         src/services/helpers/vectorutils_normalization.cpp
         src/services/helpers/vectorutils_interpolation.cpp
         src/services/helpers/vectorutils_smoothing.cpp
-        src/mingw_libstdcxx_compat.cpp
     )
     target_include_directories(scoring_regression PRIVATE
         ${CMAKE_CURRENT_SOURCE_DIR}

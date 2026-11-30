@@ -270,25 +270,29 @@ Keep that file in a writable directory. On first launch the app copies `settings
 
 `scripts/build_windows.sh` builds a 64-bit folder and zip that includes the program, Qt, QML modules, multimedia plugins, the OpenMP runtime, `settings.ini`, and the reference recordings in `data/patterns`.
 
-On Windows, run it from Git Bash with the Qt **MSVC 2022 64-bit** or **MinGW 13.1 64-bit** kit installed. On Linux it cross-compiles. 64-bit Wine (`wine64`) must be installed, and the Qt MinGW kit must sit next to the matching `gcc_64` kit.
+On Windows, run it from Git Bash with the Qt **MSVC 2022 64-bit** or **MinGW 64-bit** kit installed. Prefer the GCC version recorded in the Qt kit's `mkspecs/qconfig.pri` (Qt 6.12.0: GCC 15.1.0, posix/SEH). GCC 13 posix/SEH is also supported with the bundled compatibility marker for Qt's GCC 15 runtime and mandatory packaged runtime-symbol validation. On Linux it cross-compiles. 64-bit Wine (`wine64`) must be installed, and the Qt MinGW kit must sit next to the matching `gcc_64` kit.
 
 The released `aqtinstall` 3.3.0 cannot download Qt 6.12 Windows kits. It looks for `qt6_6120/qt6_6120/Updates.xml`, while Qt publishes the MinGW kit at `qt6_6120/qt6_6120_mingw/Updates.xml`. Install aqt from git, then install the kit:
 
 ```bash
-sudo apt install g++-mingw-w64-x86-64 binutils-mingw-w64-x86-64 wine64
-sudo update-alternatives --set x86_64-w64-mingw32-gcc /usr/bin/x86_64-w64-mingw32-gcc-posix
-sudo update-alternatives --set x86_64-w64-mingw32-g++ /usr/bin/x86_64-w64-mingw32-g++-posix
+sudo apt install g++-mingw-w64-x86-64-posix binutils-mingw-w64-x86-64 wine64
 
 python3 -m pip install --user --upgrade --force-reinstall --no-cache-dir "git+https://github.com/miurahr/aqtinstall.git"
 python3 -m aqt install-qt --outputdir "$HOME/Qt" windows desktop 6.12.0 win64_mingw -m qtmultimedia qttasktree
 ln -sfn win64_mingw "$HOME/Qt/6.12.0/mingw_64"
 ```
 
-The compiler must be GCC 13 with the posix thread model. aqt writes the kit to `~/Qt/6.12.0/win64_mingw`; the symlink is the path the script expects. Then:
+aqt writes the kit to `~/Qt/6.12.0/win64_mingw`; the symlink is the path the script expects. With Ubuntu 24.04's GCC 13 cross compiler installed, run:
 
 ```bash
-QT_ROOT="$HOME/Qt/6.12.0" ./scripts/build_windows.sh release
+MINGW_CXX=/usr/bin/x86_64-w64-mingw32-g++-posix QT_ROOT="$HOME/Qt/6.12.0" ./scripts/build_windows.sh release
 ```
+
+The GCC 13 path emits a compatibility warning and retains Qt's C++ runtime.
+The script checks imported runtime entry points before publishing the ZIP.
+For a matching Linux-hosted compiler, set `MINGW_CXX` to its actual path.
+When switching compilers, move the previous `build_windows` directory aside
+first. Qt's downloadable Windows-hosted compiler is not a native Linux cross compiler.
 
 The zip is written to:
 
