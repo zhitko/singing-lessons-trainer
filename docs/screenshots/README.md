@@ -1,29 +1,28 @@
 # Screenshots for the User Guide
 
-This directory contains the following screenshots referenced in `docs/user_guide_ch_en.md` and `docs/user_guide_ch_ru.md`. The guides now describe Singing Lessons Trainer. The pictures themselves are still the inherited interface captures; new singing-lesson captures are not in this folder yet.
+The user guides (`docs/user_guide_ch_ru.md` and `docs/user_guide_ch_en.md`) do not embed these PNG files. The captures are the previous interface: tone-phrase folders, an Inton Trainer home screen, red and brown curves, and a settings page from before the Error calculation section. The guides use `[Скриншот: ...]` and `[Screenshot: ...]` markers until new captures of Singing Lessons Trainer exist.
 
-| Screenshot file | Description |
-|---|---|
-| `home-screen.png` | Home screen overview |
-| `template-categories-screen.png` | Template Categories (folder list) |
-| `template-files-screen.png` | Template Files (file list with accordion) |
-| `training-screen.png` | Training screen with controls and curves |
-| `advanced-analysis-screen.png` | Advanced Analysis / deep inspection view |
-| `records-screen.png` | Records / saved attempts archive |
-| `settings-screen.png` | Settings page (full view) |
-| `home-metrics.png` | Home screen metrics (Avg Accuracy, Mastered Files, etc.) |
-| `training-metrics.png` | Training screen metrics (score, trend, history) |
-| `records-metrics.png` | Records screen metrics (score, date, reference) |
-| `comparison-curves.png` | Pitch / waveform comparison curves |
-| `settings-basic.png` | Basic settings (safe to change) |
-| `settings-screen-vad-auto.png` | Auto mode VAD setting |
-| `settings-screen-vad-guided.png` | Guided mode VAD setting |
-| `settings-screen-vad-manual.png` | Manual mode VAD setting |
+| Screenshot file | What the file actually shows | Replace with |
+| --- | --- | --- |
+| `home-screen.png` | Inton Trainer 2.0 home, "Master Your Intonation", Chinese language chip, "Start Training" | Practice studio, "Start singing", melodic similarity, lessons mastered, lessons explored, repertoire ring |
+| `home-metrics.png` | Inherited home metrics (Avg Accuracy, Mastered Files) | The three current home figures |
+| `template-categories-screen.png` | "Reference samples" with one-tone, two-tone, and four-tone phrase folders | Lesson library and the three bundled top folders |
+| `template-files-screen.png` | Inherited phrase file list | Lesson list with All lessons, New, Improve, Mastered |
+| `training-screen.png` | Lesson titled "eight", similarity only, red and brown curves, green bands | Play & Listen lesson with similarity and tonal error |
+| `training-metrics.png` | Inherited similarity card without tonal error | Both score columns and the recent-attempt row |
+| `comparison-curves.png` | Red and brown curves, green nucleus bands, syllable "[ã] ba" | Reference `#4B2A83` and take `#D55E00` on a light plot |
+| `advanced-analysis-screen.png` | Inherited analysis view | Current detailed view (waveforms, pitch, UMP, spectrum, DTW) |
+| `records-screen.png` | "Records" of tone-phrase takes | "My recordings" for singing lessons |
+| `records-metrics.png` | Inherited record row | Current record card: file, lesson, similarity, play, delete |
+| `settings-screen.png` | Older settings: no Advanced switch, no Error calculation, font size Small | Settings with Advanced, General, Error calculation, and Automated Recording (VAD) |
+| `settings-basic.png` | Same older basic block, labels "Play signal before/after recording" | Current always-visible settings, font size Normal, bundled switches on |
+| `settings-screen-vad-auto.png` | Inherited auto VAD layout | Current advanced VAD block, Energy method |
+| `settings-screen-vad-guided.png` | Inherited guided VAD layout | Current Play & Listen fields |
+| `settings-screen-vad-manual.png` | Inherited manual VAD layout | Current manual recording (auto-stop off) |
 
-### Notes
+### When new captures are made
 
-- All screenshots should be in **PNG** format.
-- Capture at a standard resolution (e.g. 1920×1080 or 1280×720) on a desktop system.
-- Use the default theme (dark) and English locale for consistency.
-- If a screenshot shows a specific data state, use the built-in demo data.
-- Replace placeholder images with real captures before publishing.
+- PNG, desktop width, English locale.
+- Light theme and the dark theme for the chart, so the shared curve colors are visible.
+- Bundled `settings.ini` (System theme follows the desktop; for a stable picture set Light explicitly and say so).
+- A lesson from `data/patterns`, not a tone-phrase demo.
