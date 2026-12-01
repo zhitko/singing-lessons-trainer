@@ -15,7 +15,7 @@ set(APP_ANDROID_PACKAGE "by.intoncore.singinglessonstrainer")
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_STANDARD 17)
 
-find_package(Qt6 6.12 REQUIRED COMPONENTS Quick Multimedia LinguistTools)
+find_package(Qt6 6.12.1 REQUIRED COMPONENTS Quick Multimedia LinguistTools)
 
 # Check MinGW versions, allowing the GCC 13 compatibility marker used with
 # Qt's GCC 15 runtime. Packaging also validates imported runtime entry points.
@@ -92,7 +92,7 @@ if(ANDROID)
     add_compile_options("$<$<CONFIG:Release>:-g>")
 endif()
 
-qt_standard_project_setup(REQUIRES 6.12 I18N_TRANSLATED_LANGUAGES en ru)
+qt_standard_project_setup(REQUIRES 6.12.1 I18N_TRANSLATED_LANGUAGES en ru)
 
 qt_add_executable(appsinging-lessons-trainer
     main.cpp

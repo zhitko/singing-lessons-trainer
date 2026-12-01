@@ -12,7 +12,7 @@
 # Defaults: release
 #
 # Environment:
-#   QT_ROOT               Qt installation root (default: $HOME/Qt/6.12.0)
+#   QT_ROOT               Qt installation root (default: $HOME/Qt/6.12.1)
 #   QT_WINDOWS            Windows kit directory
 #                         (default: $QT_ROOT/mingw_64, or msvc2022_64)
 #   QT_HOST_PATH          Linux Qt used for moc / qmlcachegen when
@@ -23,7 +23,7 @@
 #   JOBS                  Parallel compile jobs
 #
 # Linux cross build needs:
-#   - Qt 6.12 MinGW 64-bit kit at $QT_ROOT/mingw_64
+#   - Qt 6.12.1 MinGW 64-bit kit at $QT_ROOT/mingw_64
 #   - MinGW cross compiler (posix, seh): matching Qt's GCC version, or GCC 13
 #     with the bundled compatibility marker for Qt's GCC 15 runtime
 #     and binutils-mingw-w64-x86-64; override compiler with MINGW_CXX
@@ -40,7 +40,7 @@
 
 set -euo pipefail
 
-QT_ROOT="${QT_ROOT:-$HOME/Qt/6.12.0}"
+QT_ROOT="${QT_ROOT:-$HOME/Qt/6.12.1}"
 APP_TARGET="appsinging-lessons-trainer"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
@@ -329,7 +329,7 @@ Linux cross builds need three things:
 
   2. MinGW cross compiler, posix threads, SEH exceptions.
      Check QT_GCC_*_VERSION in the kit's mkspecs/qconfig.pri
-      (Qt 6.12.0 uses GCC 15.1). GCC 13 is supported with the bundled
+      (Qt 6.12.1 uses GCC 15.1). GCC 13 is supported with the bundled
       compatibility marker and packaged runtime entry-point validation.
       Set MINGW_CXX to the installed posix/SEH compiler.
 
@@ -451,7 +451,7 @@ resolve_toolchain() {
     fi
 
     [[ -d "$QT_WINDOWS" ]] || \
-        die "Qt Windows kit not found at '$QT_WINDOWS'. Install the Qt 6.12 ${TOOLCHAIN} 64-bit kit with Qt Maintenance Tool."
+        die "Qt Windows kit not found at '$QT_WINDOWS'. Install the Qt 6.12.1 ${TOOLCHAIN} 64-bit kit with Qt Maintenance Tool."
     [[ -f "$QT_WINDOWS/bin/windeployqt.exe" || -f "$QT_WINDOWS/bin/windeployqt" ]] || \
         die "windeployqt not found in $QT_WINDOWS/bin"
     if [[ -f "$QT_WINDOWS/bin/windeployqt.exe" ]]; then
@@ -548,7 +548,7 @@ check_mingw_compiler() {
     defines="$(printf '\n' | "$CXX" -dM -E - || true)"
     case "$defines" in
         *__SEH__*) ;;
-        *) die "MinGW is not using SEH exceptions. Qt 6.12 MinGW builds use posix/seh." ;;
+        *) die "MinGW is not using SEH exceptions. Qt 6.12.1 MinGW builds use posix/seh." ;;
     esac
     if [[ "$version" != "$qt_compiler" ]]; then
         if [[ "$major" == "13" && "$qt_major" == "15" ]]; then
@@ -1253,7 +1253,7 @@ package_app() {
     echo "Checking plugins..."
     [[ -f "$QT_WINDOWS/plugins/platforms/qwindows.dll" ]] || \
         die "Qt kit is missing plugins/platforms/qwindows.dll"
-    # Qt 6.12 builds PNG into Qt6Gui. Older kits still ship qpng.dll.
+    # Qt 6.12.1 builds PNG into Qt6Gui. Older kits still ship qpng.dll.
     if [[ -f "$QT_WINDOWS/plugins/imageformats/qpng.dll" ]]; then
         ensure_plugin "imageformats/qpng.dll"
     fi

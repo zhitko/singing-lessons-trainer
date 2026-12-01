@@ -3,7 +3,7 @@
 Build independently of the application with the installed Qt kit:
 
 ```sh
-cmake -S tests/vad -B /tmp/opencode/inton-vad-tests -DCMAKE_PREFIX_PATH="$HOME/Qt/6.12.0/gcc_64"
+cmake -S tests/vad -B /tmp/opencode/inton-vad-tests -DCMAKE_PREFIX_PATH="$HOME/Qt/6.12.1/gcc_64"
 cmake --build /tmp/opencode/inton-vad-tests --parallel 2
 ctest --test-dir /tmp/opencode/inton-vad-tests --output-on-failure
 ```

@@ -12,7 +12,7 @@
 # Defaults: release
 #
 # Environment:
-#   QT_ROOT        Qt installation root (default: $HOME/Qt/6.12.0)
+#   QT_ROOT        Qt installation root (default: $HOME/Qt/6.12.1)
 #   QT_LINUX       gcc_64 kit (default: $QT_ROOT/gcc_64)
 #   JOBS           Parallel compile jobs (default: nproc)
 #
@@ -33,7 +33,7 @@
 
 set -euo pipefail
 
-QT_ROOT="${QT_ROOT:-$HOME/Qt/6.12.0}"
+QT_ROOT="${QT_ROOT:-$HOME/Qt/6.12.1}"
 QT_LINUX="${QT_LINUX:-$QT_ROOT/gcc_64}"
 APP_TARGET="appsinging-lessons-trainer"
 DESKTOP_ID="by.intontrainer.SingingLessonsTrainer"
@@ -93,8 +93,8 @@ check_qt() {
     qt_ver="$("$QT_LINUX/bin/qmake" -query QT_VERSION)"
     [[ -n "$qt_ver" ]] || die "qmake -query QT_VERSION failed for $QT_LINUX"
     local lowest
-    lowest="$(printf '%s\n%s\n' "6.12.0" "$qt_ver" | sort -V | head -1)"
-    [[ "$lowest" == "6.12.0" ]] || die "Qt $qt_ver at $QT_LINUX is older than 6.12.0"
+    lowest="$(printf '%s\n%s\n' "6.12.1" "$qt_ver" | sort -V | head -1)"
+    [[ "$lowest" == "6.12.1" ]] || die "Qt $qt_ver at $QT_LINUX is older than 6.12.1"
     echo "Qt: $QT_LINUX ($qt_ver)"
 }
 
