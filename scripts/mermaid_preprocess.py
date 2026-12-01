@@ -64,7 +64,7 @@ def render_mermaid(
         "/config/mermaid.json",
         "-b",
         "white",
-        "-w",
+        "--size",
         "1600",
         "-s",
         "2",
