@@ -21,8 +21,8 @@ Page {
     function loadGuide() {
         const lang = (settingsApi && settingsApi.language === "ru") ? "ru" : "en";
         const relativePath = lang === "ru"
-                ? "../../docs/quick_guide_ch_ru.md"
-                : "../../docs/quick_guide_ch_en.md";
+                ? "../../docs/quick_guide_ru.md"
+                : "../../docs/quick_guide_en.md";
         const text = fileApi.readTextResource(Qt.resolvedUrl(relativePath));
         guideText = text.length > 0
                 ? text

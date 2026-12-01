@@ -6,7 +6,7 @@ The vocal exercises are presented as audio files recorded by experienced vocal t
 
 Singing Lessons Trainer plays a reference sung by a vocal teacher. You sing the same line. The app draws both pitch curves and scores melodic similarity and a tonal error. The bundle has 50 WAV lessons: vocal exercises, examples of musical singing, and three short song fragments. The app is not published on Google Play. Recordings stay on the device.
 
-The full draft guide, with the file list and every setting, is `docs/user_guide_ch_en.md`. This screen shows the short text.
+The full draft guide, with the file list and every setting, is `docs/user_guide_en.md`. This screen shows the short text.
 
 ## Lessons
 

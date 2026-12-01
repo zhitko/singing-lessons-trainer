@@ -262,8 +262,8 @@ qt_add_qml_module(appsinging-lessons-trainer
         res/icons/intontrainer.png
         res/images/wave.png
         LICENSE
-        docs/quick_guide_ch_en.md
-        docs/quick_guide_ch_ru.md
+        docs/quick_guide_en.md
+        docs/quick_guide_ru.md
         docs/privacy_policy_en.md
         docs/privacy_policy_ru.md
         licenses/THIRD_PARTY_NOTICES.md

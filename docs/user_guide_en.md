@@ -6,7 +6,7 @@ Authors: Vladimir Zhitko and Boris Lobanov.
 
 This guide is for the desktop and Android builds. There is no Google Play package yet, and there is no separate download page. The pictures in `docs/screenshots/` are captures of an older interface, so this guide does not use them. Where a picture belongs, the text has a marker `[Screenshot: ...]`.
 
-The in-app menu item "User Guide" opens the short text `docs/quick_guide_ch_en.md`. The full draft is this file.
+The in-app menu item "User Guide" opens the short text `docs/quick_guide_en.md`. The full draft is this file.
 
 ## Contents
 
