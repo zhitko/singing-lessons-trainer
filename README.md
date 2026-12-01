@@ -10,7 +10,7 @@ Install identity (distinct from Inton Trainer 2):
 - Android package: `by.intoncore.singinglessonstrainer` (`versionCode` 1)
 - CMake project / target: `singing-lessons-trainer` / `appsinging-lessons-trainer`
 - Settings organization / application: `by.intoncore` / `SingingLessonsTrainer`
-- Writable data: beside `SingingLessonsTrainer.exe` on Windows (`settings.ini`, `data/patterns`, `data/records`); `<executable directory>/by.intoncore/SingingLessonsTrainer` on Linux and macOS (AppImage: that directory beside the image); Android: this package's AppDataLocation
+- Writable data: beside `SingingLessonsTrainer.exe` on Windows (`settings.ini`, `data/patterns`, `data/records`); `<executable directory>/by.intoncore/SingingLessonsTrainer` on Linux (AppImage: that directory beside the image); Android: this package's AppDataLocation
 
 No prebuilt packages are published yet.
 
@@ -178,7 +178,7 @@ Home
 
 ### Runtime Requirements
 
-- Operating System: Windows, Linux, macOS, or Android 8+ (API 26+)
+- Operating System: Windows, Linux, or Android 8+ (API 26+)
 - Audio input/output device (microphone required for training)
 
 ---
@@ -225,7 +225,7 @@ cd 3rdparty/ten-vad && git checkout 22a3bcd && cd ../..
 
 ### Build Steps
 
-#### Linux/macOS
+#### Linux
 
 ```bash
 mkdir build
@@ -345,7 +345,7 @@ Use `--logcat` mode to stream logs from a running device:
 
 After building, the executable will be located in the build directory:
 
-- **Linux/macOS**: `./appsinging-lessons-trainer`
+- **Linux**: `./appsinging-lessons-trainer`
 - **Windows**: `Release\appsinging-lessons-trainer.exe`
 
 Packaging scripts write:
@@ -353,7 +353,7 @@ Packaging scripts write:
 - **Windows**: `SingingLessonsTrainer-<version>-win64.zip` (portable; unzip and run `SingingLessonsTrainer.exe`)
 - **Linux**: `SingingLessonsTrainer-<version>-x86_64.AppImage` (make it executable and run it)
 
-Desktop settings for a local Linux or macOS build are in `build/by.intoncore/SingingLessonsTrainer`. A Windows build keeps them beside the executable.
+Desktop settings for a local Linux build are in `build/by.intoncore/SingingLessonsTrainer`. A Windows build keeps them beside the executable.
 
 ---
 
