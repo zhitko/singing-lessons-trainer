@@ -48,6 +48,10 @@ The window title on this screen is "Practice studio".
   - "Lessons explored" is how many lessons you have sung, and how many lessons are in the library.
 - The "Build your repertoire" card. The ring is the share of lessons you have opened and sung at least once. It is the share of lessons tried, and the average similarity is the other figure. "Open library" goes to the same place as "Start singing".
 
+![Home](images/en/01-home.png)
+
+The home screen before the first lesson. "Start singing" opens the library. "Your practice" is at zero, and the repertoire ring is empty.
+
 If "Autocalibrate before recording" is on (it is on in the bundled settings), opening the library shows the "VAD Calibration" dialog. Stay quiet. The length comes from "Calibration Duration (ms)": the bundled value is 1000 ms, so the dialog says one second. For Hybrid AND and Hybrid OR the dialog names twice that time, because both detectors are calibrated one after the other.
 
 ### Navigation
@@ -76,6 +80,14 @@ A folder opens the WAV list. The list title is the folder name as stored on disk
 
 Subfolders collapse and expand. A subfolder row shows how many of its lessons already have a result. A file row shows a status from the best similarity: "Not practiced yet", "Failure" (above 0 and below 20), "Bad" (from 20), "Medium" (from 40), "Good" (from 70), "Excellent" (from 90). Tapping a file opens the lesson.
 
+![Lesson library](images/en/02-library.png)
+
+The three bundled folders on the Lesson library screen.
+
+![Lesson list](images/en/03-lessons.png)
+
+Lessons in "1 Useful singing examples". "Musical singing/Alt" is expanded, and each row shows "Not practiced yet".
+
 The lesson title is the text inside the first parentheses of the file name, when parentheses are present. That is how "Staccato" and "Legato Arpeggio" become the title. Without parentheses, the title is the syllable line from the file name.
 
 ### Recording
@@ -87,6 +99,10 @@ Before recording, if "Play a beep to start recording" is on, a short tone plays.
 While recording, level bars run in the center. The scale is logarithmic so a quiet sound still shows. The bars are green while recording, and they use the theme accent while audio is playing back.
 
 **Play & Listen, the bundled mode.** The center is a round button captioned "Press to start". Pressing it plays the reference ("Playing...", "Listen carefully"). Then a short wait, "Get ready...": 50 ms in the bundled settings, the field "Post-Playback Delay (ms)". After the beep the microphone opens ("Listening..."). Recording ends on its own once silence follows the voice. The bundled silence is 500 ms, the field "Silence Duration (ms)". Then "Processing..." and the scores.
+
+![Lesson before a take](images/en/04-lesson.png)
+
+The "1 Staccato" lesson before a take. The reference curve is already drawn, and the center button reads "Press to start".
 
 If the voice is never confirmed before the wait runs out, the button becomes a retry and the caption is "No speech detected — press to try again". That wait is not scored. The word "speech" on the button means the detector did not confirm the start of the phrase. The bundled wait is 5000 ms, the field "Listen Window Timeout (ms)". Onset is confirmed after about 40 ms of consecutive positive detector decisions. A take that is too short is dropped, and the listen window opens again.
 
@@ -109,6 +125,10 @@ An automatic stop that is too short is not saved either. The bundled minimum len
 ### Recordings
 
 "My recordings" lists the WAV files in `data/records`. A row that has history shows the file name, the lesson path, the score word and the similarity percent, and play and delete buttons. A date is stored in the history and is not drawn on the card. The tonal error is not shown in this list. Tapping a row opens the detailed view of that recording against its lesson. "Delete All" asks for confirmation. An empty list says "No records found". Search matches the file name and the lesson name.
+
+![My recordings](images/en/06-recordings.png)
+
+A saved take: file name, lesson, score word, and similarity percent.
 
 ### Where the data stays
 
@@ -138,6 +158,10 @@ After a take, two columns sit at the top.
 
 The graph curves are the unified melodic profile: the normalized pitch contour after the take has been time-aligned to the reference. Gray bands mark nuclei labeled `n` in the WAV. The Y axis is hidden on this graph. The gap between the curves is filled with the color of your curve.
 
+![Take result](images/en/05-lesson-result.png)
+
+After a take, melodic similarity and tonal error sit at the top. The reference is dark purple, and your curve is orange.
+
 If "Use Only N" is on, both percents use only the nucleus samples. The lesson graph still draws the whole profile. The bundled switch is off, so the percents use the whole aligned curve. If you turn it on and the shared nuclei cannot be found, the comparison is invalid: the current percents are not shown and the take is not written to statistics. An empty or non-finite curve is handled the same way.
 
 The error adds up the misses along the phrase. One large miss weighs more than many small ones. The default power is 3. The percent is about the shape of the curve, not the pitch in hertz. Change the power with "Tonal Error Power" in the "Error calculation" section. Zero and an empty value are left unused, and the previous number stays. If the setting is missing, the app uses 3.
@@ -149,6 +173,10 @@ The page title is "Settings". Changes are written to `settings.ini` immediately.
 "Advanced" at the top only shows or hides the extra fields. It is not stored. After a restart the extra fields are hidden again.
 
 The defaults below are the values in the bundled `settings.ini`. That is what a new install shows. If a key is removed from the file, the program substitutes a fallback from the code, and for several keys that fallback is different. The most visible fallbacks: "Use Only N" turns on (it is off in the bundle), "DTW Distance Limit" becomes 100 (the bundle uses 0, so the limit is off), "Energy Threshold (Pe)" becomes 10000 (the bundle uses 0.5), and "Minimum Record Length (%)" becomes 100 (the bundle uses 30). Leave the keys in place if you want the bundled behavior.
+
+![Settings](images/en/07-settings.png)
+
+The Settings page: language, theme, primary color, the navigation switch, and tonal error power.
 
 List values such as `max`, `RAPT`, `Median`, and `Viridis` stay in English in the Russian interface as well.
 

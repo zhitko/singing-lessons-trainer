@@ -264,6 +264,20 @@ qt_add_qml_module(appsinging-lessons-trainer
         LICENSE
         docs/quick_guide_en.md
         docs/quick_guide_ru.md
+        docs/images/en/01-home.png
+        docs/images/en/02-library.png
+        docs/images/en/03-lessons.png
+        docs/images/en/04-lesson.png
+        docs/images/en/05-lesson-result.png
+        docs/images/en/06-recordings.png
+        docs/images/en/07-settings.png
+        docs/images/ru/01-home.png
+        docs/images/ru/02-library.png
+        docs/images/ru/03-lessons.png
+        docs/images/ru/04-lesson.png
+        docs/images/ru/05-lesson-result.png
+        docs/images/ru/06-recordings.png
+        docs/images/ru/07-settings.png
         docs/privacy_policy_en.md
         docs/privacy_policy_ru.md
         licenses/THIRD_PARTY_NOTICES.md

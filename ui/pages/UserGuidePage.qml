@@ -47,6 +47,7 @@ Page {
         id: scrollView
         anchors.fill: parent
         contentWidth: availableWidth
+        contentHeight: guideBody.implicitHeight
         clip: true
         ScrollBar.vertical.policy: (ApplicationWindow.window && ApplicationWindow.window.settingsApi
                                     && !ApplicationWindow.window.settingsApi.showNavigationMenu)
@@ -59,6 +60,7 @@ Page {
             padding: AppScale.pagePadding
             text: root.guideText
             textFormat: Text.MarkdownText
+            baseUrl: Qt.resolvedUrl("../../docs/")
             wrapMode: Text.Wrap
             color: Theme.onSurface(Material.theme)
             linkColor: Theme.primary(Material.theme)
