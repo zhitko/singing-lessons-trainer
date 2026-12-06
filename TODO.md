@@ -1,4 +1,4 @@
-# Singing Lessons Trainer - TODO (from Boris Lobanov, "Доработки-1.docx", Nov 17, 2026)
+# Vocal Trainer - TODO (from Boris Lobanov, "Доработки-1.docx", Nov 17, 2026)
 
 Base: copy of Inton Trainer 2 (zhitko/inton-trainer-2) with Boris's settings.ini and patterns.zip
 (sent in the "Singing Lessons" thread on Nov 13, 2026).

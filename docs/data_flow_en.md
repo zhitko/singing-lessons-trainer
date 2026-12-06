@@ -1,8 +1,8 @@
-# How Singing Lessons Trainer processes audio
+# How Vocal Trainer processes audio
 
 Russian version: [data_flow_ru.md](data_flow_ru.md).
 
-This note is for readers familiar with speech signal processing. It describes the transformations Singing Lessons Trainer applies to a vocal-teacher reference and to each sung attempt, from the waveform to the similarity score and the mean tonal error. Typical default parameters are given; all of them can be changed in Settings.
+This note is for readers familiar with speech signal processing. It describes the transformations Vocal Trainer applies to a vocal-teacher reference and to each sung attempt, from the waveform to the similarity score and the mean tonal error. Typical default parameters are given; all of them can be changed in Settings.
 
 Capture is **8 kHz, mono, 16-bit PCM**.
 

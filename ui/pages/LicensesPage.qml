@@ -49,7 +49,7 @@ Page {
             spacing: AppScale.px(8)
 
             Label {
-                text: qsTr("Singing Lessons Trainer uses open-source software. Select an item to read its complete licence and notices.")
+                text: qsTr("Vocal Trainer uses open-source software. Select an item to read its complete licence and notices.")
                 wrapMode: Text.Wrap
                 color: Theme.onSurface(Material.theme)
                 Layout.fillWidth: true
@@ -72,7 +72,7 @@ Page {
                 path: "../../licenses/THIRD_PARTY_NOTICES.md"
             },
             {
-                title: qsTr("Singing Lessons Trainer source"),
+                title: qsTr("Vocal Trainer source"),
                 subtitle: qsTr("MIT License"),
                 path: "../../LICENSE"
             },

@@ -119,7 +119,7 @@ static bool prepareWindowsQtPlugins()
 
     if (!QFileInfo::exists(dir.filePath(QStringLiteral("platforms/qwindows.dll")))) {
         MessageBoxW(nullptr,
-            L"Singing Lessons Trainer cannot start because platforms\\qwindows.dll "
+            L"Vocal Trainer cannot start because platforms\\qwindows.dll "
             L"was not found next to SingingLessonsTrainer.exe.\n\n"
             L"Unzip the whole package into a folder and run the program from that folder. "
              L"Leave the DLL files and the platforms and qml folders beside the program.",

@@ -1,11 +1,11 @@
 # Google Play listing assets
 
-Singing Lessons Trainer, package `by.intoncore.singinglessonstrainer`, is not
+Vocal Trainer, package `by.intoncore.singinglessonstrainer`, is not
 published. `store-listing.md` is the listing for this app, in English and
 Russian. Do not upload it under an Inton Trainer package, and do not paste the
 Chinese-edition listing or the privacy URL of that other product.
 
-The app icon is the Singing Lessons mark (microphone, two notes, curved
+The app icon is the Vocal Trainer mark (microphone, two notes, curved
 staff). `res/icons/intontrainer.png` is the source, and the launcher bitmaps
 in `android/res/` are generated from it. The feature graphic and screenshots
 in this folder are still the inherited Inton Trainer artwork. Replace those
@@ -23,7 +23,7 @@ before any Play submission.
 
 ## Before a Play upload
 
-1. Replace the feature graphic and screenshots with captures of Singing Lessons Trainer. The icon is already this app's mark.
+1. Replace the feature graphic and screenshots with captures of Vocal Trainer. The icon is already this app's mark.
 2. Open **Grow users → Store presence → Main store listing**.
 3. Copy the English name, short description, and full description from `store-listing.md`.
 4. Add a **Russian** translation and paste the RU fields.

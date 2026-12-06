@@ -1,12 +1,14 @@
-# Singing Lessons Trainer
+# Vocal Trainer
 
-**Singing Lessons Trainer** version 0.1.0 is a desktop and Android application for singing practice. Authors: Vladimir Zhitko and Boris Lobanov. The bundled lessons are vocal exercises and short song fragments recorded by vocal teachers. You listen, sing the same line, and the app draws both pitch curves. It scores melodic similarity and a mean tonal error.
+**Vocal Trainer** version 0.1.0 is a desktop and Android application for singing practice. Authors: Vladimir Zhitko and Boris Lobanov. The bundled lessons are vocal exercises and short song fragments recorded by vocal teachers. You listen, sing the same line, and the app draws both pitch curves. It scores melodic similarity and a mean tonal error.
 
 The audio engine was taken from Inton Trainer 2 and renamed so this app can be installed beside it. The lesson set, the default settings, and the texts in this repository are for singing, not for that other product.
 
 Install identity (distinct from Inton Trainer 2):
 
-- Display name: Singing Lessons Trainer
+- Display name: Vocal Trainer
+- Russian name: Вокальный тренажер
+- Short name: VT
 - Android package: `by.intoncore.singinglessonstrainer` (`versionCode` 1)
 - CMake project / target: `singing-lessons-trainer` / `appsinging-lessons-trainer`
 - Settings organization / application: `by.intoncore` / `SingingLessonsTrainer`

@@ -137,8 +137,8 @@
     </message>
     <message>
         <location filename="../ui/pages/LicensesPage.qml" line="52"/>
-        <source>Singing Lessons Trainer uses open-source software. Select an item to read its complete licence and notices.</source>
-        <translation>Singing Lessons Trainer использует программное обеспечение с открытым исходным кодом. Выберите пункт, чтобы прочитать полный текст лицензии и уведомления.</translation>
+        <source>Vocal Trainer uses open-source software. Select an item to read its complete licence and notices.</source>
+        <translation>Вокальный тренажер использует программное обеспечение с открытым исходным кодом. Выберите пункт, чтобы прочитать полный текст лицензии и уведомления.</translation>
     </message>
     <message>
         <location filename="../ui/pages/LicensesPage.qml" line="59"/>
@@ -157,8 +157,8 @@
     </message>
     <message>
         <location filename="../ui/pages/LicensesPage.qml" line="75"/>
-        <source>Singing Lessons Trainer source</source>
-        <translation>Исходный код Singing Lessons Trainer</translation>
+        <source>Vocal Trainer source</source>
+        <translation>Исходный код «Вокальный тренажер»</translation>
     </message>
     <message>
         <location filename="../ui/pages/LicensesPage.qml" line="76"/>
@@ -263,8 +263,8 @@
         <location filename="../ui/Main.qml" line="17"/>
         <location filename="../ui/Main.qml" line="287"/>
         <location filename="../ui/Main.qml" line="425"/>
-        <source>Singing Lessons Trainer</source>
-        <translation>Singing Lessons Trainer</translation>
+        <source>Vocal Trainer</source>
+        <translation>Вокальный тренажер</translation>
     </message>
     <message>
         <location filename="../ui/Main.qml" line="102"/>

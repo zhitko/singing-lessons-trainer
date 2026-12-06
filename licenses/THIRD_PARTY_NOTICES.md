@@ -1,6 +1,6 @@
 # Open-source notices
 
-Singing Lessons Trainer contains or links the open-source components listed
+Vocal Trainer contains or links the open-source components listed
 below. The complete license texts are available from the **Open-source
 licences** page in the application and are included in the APK/AAB.
 

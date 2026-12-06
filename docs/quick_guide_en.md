@@ -1,8 +1,8 @@
-# Singing Lessons Trainer
+# Vocal Trainer
 
 The vocal exercises are presented as audio files recorded by experienced vocal teachers. The proposed set of exercises relies to a large extent on the speech-level singing method developed by the well-known vocal teacher Seth Riggs.
 
-Singing Lessons Trainer plays a reference sung by a vocal teacher. You sing the same line. The app draws both pitch curves and scores melodic similarity and a tonal error. The bundle has vocal exercises, examples of musical singing, and three short song fragments. Recordings stay on the device.
+Vocal Trainer plays a reference sung by a vocal teacher. You sing the same line. The app draws both pitch curves and scores melodic similarity and a tonal error. The bundle has vocal exercises, examples of musical singing, and three short song fragments. Recordings stay on the device.
 
 ## Lessons
 

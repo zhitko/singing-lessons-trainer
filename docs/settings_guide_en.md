@@ -1,4 +1,4 @@
-# Settings guide. Singing Lessons Trainer
+# Settings guide. Vocal Trainer
 
 The full list of user-visible settings, with the bundled default and the meaning of each field, is now in the user guide, section 5: [`user_guide_en.md`](user_guide_en.md).
 

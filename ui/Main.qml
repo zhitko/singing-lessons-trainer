@@ -14,7 +14,7 @@ ApplicationWindow {
     width: AppScale.designWidth * AppScale.factor
     height: AppScale.designHeight * AppScale.factor
     visible: true
-    title: qsTr("Singing Lessons Trainer")
+    title: qsTr("Vocal Trainer")
 
     // Android 15+ / gesture navigation draw the window under the system bars.
     // Keep chrome edge-to-edge, but inset interactive content with SafeArea.
@@ -322,7 +322,7 @@ ApplicationWindow {
                 Label {
                     Layout.fillWidth: true
                     Layout.leftMargin: 8
-                    text: (stackView.currentItem && stackView.currentItem.title) ? stackView.currentItem.title : qsTr("Singing Lessons Trainer")
+                    text: (stackView.currentItem && stackView.currentItem.title) ? stackView.currentItem.title : qsTr("Vocal Trainer")
                     font.pixelSize: AppScale.fs(AppScale.isCompact ? 18 : 20)
                     font.weight: Font.DemiBold
                     elide: Label.ElideRight
@@ -484,7 +484,7 @@ ApplicationWindow {
                         spacing: 0
                         Label {
                             Layout.fillWidth: true
-                            text: qsTr("Singing Lessons Trainer")
+                            text: qsTr("Vocal Trainer")
                             font.pixelSize: AppScale.fs(16)
                             font.weight: Font.DemiBold
                             elide: Text.ElideRight

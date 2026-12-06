@@ -1,6 +1,6 @@
 # Screenshots for the User Guide
 
-The user guides (`docs/user_guide_ru.md` and `docs/user_guide_en.md`) do not embed these PNG files. The captures are the previous interface: tone-phrase folders, an Inton Trainer home screen, red and brown curves, and a settings page from before the Error calculation section. The guides use `[Скриншот: ...]` and `[Screenshot: ...]` markers until new captures of Singing Lessons Trainer exist.
+The user guides (`docs/user_guide_ru.md` and `docs/user_guide_en.md`) do not embed these PNG files. The captures are the previous interface: tone-phrase folders, an Inton Trainer home screen, red and brown curves, and a settings page from before the Error calculation section. The guides use `[Скриншот: ...]` and `[Screenshot: ...]` markers until new captures of Vocal Trainer exist.
 
 | Screenshot file | What the file actually shows | Replace with |
 | --- | --- | --- |

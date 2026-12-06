@@ -1,6 +1,6 @@
-# Android Build Guide — Singing Lessons Trainer
+# Android Build Guide — Vocal Trainer
 
-Package id: `by.intoncore.singinglessonstrainer`. Native library: `libappsinging-lessons-trainer_<abi>.so`. Launcher name: Singing Lessons Trainer. `versionName` `0.1.0`, `versionCode` 1. This id is distinct from Inton Trainer 2 (`by.intoncore.intontrainer2`) and cannot change after the first Play upload.
+Package id: `by.intoncore.singinglessonstrainer`. Native library: `libappsinging-lessons-trainer_<abi>.so`. Launcher name: Vocal Trainer, and Вокальный тренажер when the device language is Russian (`android/res/values/strings.xml`, `android/res/values-ru/strings.xml`). Short name: VT. `versionName` `0.1.0`, `versionCode` 1. This id is distinct from Inton Trainer 2 (`by.intoncore.intontrainer2`) and cannot change after the first Play upload.
 
 Build the CMake target `appsinging-lessons-trainer`. The release history below the versioning section describes the other product, Inton Trainer 2 (Chinese). Do not reuse that package id, those Play listings, or that privacy-policy URL. The listing for this app is `packaging/google-play/store-listing.md`. This app is not on Google Play.
 
@@ -439,6 +439,7 @@ On Android, `CMakeLists.txt` copies `settings.ini` and `data/` into `android/ass
 - `<meta-data android:name="android.app.lib_name" android:value="appsinging-lessons-trainer"/>` is set **manually**
 - Launcher icon: `@mipmap/ic_launcher`
 - Round launcher icon: `@mipmap/ic_launcher_round`
+- Launcher label: `@string/app_name` (`Vocal Trainer`, Russian `Вокальный тренажер`). Short name `VT` is `@string/app_short_name`
 
 ### `android/res/values/styles.xml`
 
@@ -577,7 +578,7 @@ sources (or durable, unambiguous access to those exact upstream sources).
 
 ## Privacy policy
 
-Singing Lessons Trainer has no published HTTPS privacy URL. Do not paste
+Vocal Trainer has no published HTTPS privacy URL. Do not paste
 [https://intontrainer.by/intontrainer2policy.html](https://intontrainer.by/intontrainer2policy.html):
 that page is the other product.
 
@@ -600,7 +601,7 @@ What that notice matches in the Android packaging:
 
 ## Google Play store listing
 
-Singing Lessons Trainer is not on Google Play. Paste-ready English and Russian
+Vocal Trainer is not on Google Play. Paste-ready English and Russian
 copy for this package is `packaging/google-play/store-listing.md`. Folder
 index: `packaging/google-play/README.md`. Default locale is **English (United
 States)**; add **Russian** as a translation. Do not put rankings, prices,
@@ -611,7 +612,7 @@ Intonation Trainer 2 (Chinese), package `by.intoncore.intontrainer2.zh`:
 
 https://play.google.com/store/apps/details?id=by.intoncore.intontrainer2.zh
 
-Do not paste them into a Singing Lessons Trainer listing, and do not upload
+Do not paste them into a Vocal Trainer listing, and do not upload
 this app under that package. Icon art and the captures in
 `packaging/google-play/screenshots/` are still that other product.
 
@@ -643,8 +644,7 @@ Do not upload the desktop captures in `docs/screenshots/`.
 ## Google Play readiness
 
 This checklist is the status of the upstream Inton Trainer 2 Chinese edition
-at the time that tree was copied. It is not the status of Singing Lessons
-Trainer. This app is version 0.1.0 / `versionCode` 1, it is not on Google Play,
+at the time that tree was copied. It is not the status of Vocal Trainer. This app is version 0.1.0 / `versionCode` 1, it is not on Google Play,
 and it must not reuse package `by.intoncore.intontrainer2.zh` or that edition's
 privacy URL. Listing text for this app is `packaging/google-play/store-listing.md`.
 

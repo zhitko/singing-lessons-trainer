@@ -9,7 +9,9 @@ project(singing-lessons-trainer VERSION 0.1.0 LANGUAGES CXX)
 # Qt settings organization and application name (see main.cpp).
 set(APP_ORGANIZATION "by.intoncore")
 set(APP_APPLICATION "SingingLessonsTrainer")
-set(APP_DISPLAY_NAME "Singing Lessons Trainer")
+set(APP_DISPLAY_NAME "Vocal Trainer")
+set(APP_DISPLAY_NAME_RU "Вокальный тренажер")
+set(APP_SHORT_NAME "VT")
 set(APP_ANDROID_PACKAGE "by.intoncore.singinglessonstrainer")
 
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -342,7 +344,9 @@ if(ANDROID)
         QT_ANDROID_MIN_SDK_VERSION 26
         QT_ANDROID_VERSION_CODE 1  # increment on every Play AAB of this package
         QT_ANDROID_VERSION_NAME "${PROJECT_VERSION}"
-        # Launcher name. Distinct from Inton Trainer 2.
+        # English launcher name. The packaged label is @string/app_name
+        # (android/res/values and values-ru), so the Russian locale shows
+        # APP_DISPLAY_NAME_RU. This property fills %%INSERT_APP_NAME%% only.
         QT_ANDROID_APP_NAME "${APP_DISPLAY_NAME}"
         # Application id. Lowercase, same by.intoncore.<product> shape as
         # Inton Trainer 2 (by.intoncore.intontrainer2), without a language

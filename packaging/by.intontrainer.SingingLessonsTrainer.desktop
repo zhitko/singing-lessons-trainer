@@ -1,7 +1,9 @@
 [Desktop Entry]
 Type=Application
-Name=Singing Lessons Trainer
+Name=Vocal Trainer
+Name[ru]=Вокальный тренажер
 Comment=Sing after a reference and compare your pitch
+Comment[ru]=Пойте вслед за эталоном и сравните тон
 Exec=appsinging-lessons-trainer
 Icon=by.intontrainer.SingingLessonsTrainer
 Terminal=false

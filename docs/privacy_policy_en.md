@@ -2,7 +2,7 @@
 
 **Last updated November 21, 2026**
 
-Singing Lessons Trainer is made by Vladimir Zhitko and Boris Lobanov. This notice describes what the application actually does with the microphone, recordings, scores, and settings. It is the notice bundled with this app. It is not the privacy policy of any other product.
+Vocal Trainer is made by Vladimir Zhitko and Boris Lobanov. This notice describes what the application actually does with the microphone, recordings, scores, and settings. It is the notice bundled with this app. It is not the privacy policy of any other product.
 
 Questions about this notice: zhitko.vladimir@gmail.com.
 
