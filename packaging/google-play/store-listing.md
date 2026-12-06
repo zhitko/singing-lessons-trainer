@@ -45,7 +45,7 @@ Sing after a vocal teacher. Compare your pitch curve, similarity, and error.
 
 ### Full description
 
-Vocal Trainer is a practice app for singing. Listen to a vocal exercise or a short song fragment recorded by a vocal teacher, sing the same line, and compare your pitch curve with the reference.
+Vocal Trainer is a practice app for singing, intended to enhance vocal performance through computer-assisted training. Listen to a vocal exercise or a short song fragment recorded by a vocal teacher, sing the same line, and compare your pitch curve with the reference.
 
 The vocal exercises are presented as audio files recorded by experienced vocal teachers. The proposed set of exercises relies to a large extent on the speech-level singing method developed by the well-known vocal teacher Seth Riggs. Training is based on lip and tongue trills, balancing vowel and consonant sounds, and sliding "sirens".
 
@@ -77,7 +77,7 @@ First version. Vocal exercises and song fragments, pitch curves, melodic similar
 
 ### Полное описание
 
-Вокальный тренажер — приложение для занятий пением. Послушайте вокальное упражнение или короткий фрагмент песни в записи педагога по вокалу, спойте ту же фразу и сравните свою кривую тона с эталоном.
+Вокальный тренажер — приложение для занятий пением, предназначенное для совершенствования вокального исполнения при компьютерной поддержке. Послушайте вокальное упражнение или короткий фрагмент песни в записи педагога по вокалу, спойте ту же фразу и сравните свою кривую тона с эталоном.
 
 Вокальные упражнения представлены в виде аудиофайлов, записанных опытными педагогами по вокалу. Предложенный комплекс упражнений в значительной степени опирается на методику пения в речевой позиции, разработанную известным педагогом по вокалу Сетом Риггсом. В основе тренировок лежат упражнения на губные и языковые трели, балансировку гласных и согласных звуков, а также скользящие «сирены».
 

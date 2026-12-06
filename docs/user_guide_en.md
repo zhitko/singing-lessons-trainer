@@ -14,7 +14,7 @@ Application version 0.1.0.
 
 ## 1. Preface
 
-Vocal Trainer is for vocal practice. You listen to a reference sung by a teacher, sing the same line, and see both pitch curves. The app scores melodic similarity and a tonal error.
+Vocal Trainer is for vocal practice and is intended to enhance vocal performance through computer-assisted training. You listen to a reference sung by a teacher, sing the same line, and see both pitch curves. The app scores melodic similarity and a tonal error.
 
 The vocal exercises are presented as audio files recorded by experienced vocal teachers. The proposed set of exercises relies to a large extent on the speech-level singing method developed by the well-known vocal teacher Seth Riggs.
 
