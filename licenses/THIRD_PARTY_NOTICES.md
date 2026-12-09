@@ -35,7 +35,7 @@ under GNU GPL version 2 or, at your option, any later version. The complete
 corresponding application source, ALGLIB source, CMake files, and Android build
 instructions are available at:
 
-https://github.com/zhitko/singing-lessons-trainer
+https://github.com/zhitko/vocal-trainer
 
 Matching upstream archive:
 https://www.alglib.net/translator/re/alglib-4.06.0.cpp.gpl.zip

@@ -190,8 +190,8 @@ Home
 ### Clone the Repository
 
 ```bash
-git clone <repository-url>
-cd singing-lessons-trainer
+git clone git@github.com:zhitko/vocal-trainer.git
+cd vocal-trainer
 ```
 
 ### Clone 3rd-Party Dependencies
@@ -362,7 +362,7 @@ Desktop settings for a local Linux build are in `build/by.intoncore/VocalTrainer
 ## Project Structure
 
 ```
-singing-lessons-trainer/
+vocal-trainer/
 ├── src/
 │   ├── api/                            # QML-exposed C++ backends
 │   │   ├── audioapi.{h,cpp}           # Microphone recording, VAD, audio level
