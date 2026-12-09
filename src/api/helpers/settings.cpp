@@ -73,7 +73,7 @@ Settings::getAppDataDir()
     return QStandardPaths::writableLocation(QStandardPaths::AppDataLocation);
 #elif defined(Q_OS_WIN)
     // Lesson files keep their original Cyrillic names. Placing them under
-    // by.intoncore/SingingLessonsTrainer makes the longest name more than
+    // by.intoncore/VocalTrainer makes the longest name more than
     // 259 bytes in UTF-8, and Windows Explorer then rejects the whole zip.
     // The portable folder is already private to this program.
     const QString dir = QCoreApplication::applicationDirPath();

@@ -2,7 +2,7 @@
 # =============================================================================
 # build_windows.sh — Build a portable 64-bit Windows package
 #
-# The zip contains SingingLessonsTrainer.exe, the Qt runtime, QML modules,
+# The zip contains VocalTrainer.exe, the Qt runtime, QML modules,
 # multimedia plugins, the OpenMP runtime, compiler runtime libraries,
 # settings.ini, the reference recordings in data/patterns, and the license texts.
 #
@@ -41,7 +41,7 @@
 set -euo pipefail
 
 QT_ROOT="${QT_ROOT:-$HOME/Qt/6.12.1}"
-APP_TARGET="appsinging-lessons-trainer"
+APP_TARGET="vocal-trainer"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 
@@ -76,7 +76,7 @@ Builds a 64-bit Windows folder with Qt, QML modules, multimedia plugins,
 the OpenMP runtime, settings.ini, and reference recordings, then zips it.
 
 Output:
-  build_windows/SingingLessonsTrainer-<version>-win64.zip
+  build_windows/VocalTrainer-<version>-win64.zip
 
 See the header of scripts/build_windows.sh for environment variables
 and toolchain requirements.
@@ -726,7 +726,7 @@ ensure_wine() {
     require_wine64
     # Outside the project. A prefix inside it has dosdevices/z: -> /, and
     # Qt's QML scanner follows that symlink across the whole filesystem.
-    export WINEPREFIX="${XDG_CACHE_HOME:-$HOME/.cache}/SingingLessonsTrainer/wine"
+    export WINEPREFIX="${XDG_CACHE_HOME:-$HOME/.cache}/VocalTrainer/wine"
     export WINEDEBUG="${WINEDEBUG:--all}"
     export WINEDLLOVERRIDES="${WINEDLLOVERRIDES:-mscoree,mshtml=}"
     WINE_SYSTEM32="$WINEPREFIX/drive_c/windows/system32"
@@ -780,7 +780,7 @@ run_windeployqt() {
     local mode_flag="--release"
     local exe_native qml_native import_native dest_native log
     [[ "$BUILD_TYPE" == "debug" ]] && mode_flag="--debug"
-    exe_native="$(to_native_path "$PACKAGE_DIR/SingingLessonsTrainer.exe")"
+    exe_native="$(to_native_path "$PACKAGE_DIR/VocalTrainer.exe")"
     qml_native="$(to_native_path "$PROJECT_ROOT/ui")"
     import_native="$(to_native_path "$QT_WINDOWS/qml")"
     dest_native="$(to_native_path "$PACKAGE_DIR")"
@@ -1083,7 +1083,7 @@ fill_missing_dlls() {
 require_root_dll() {
     local name="$1" found
     found="$(find "$PACKAGE_DIR" -maxdepth 1 -iname "$name" -type f -print -quit 2>/dev/null || true)"
-    [[ -n "$found" ]] || die "Package is missing $name next to SingingLessonsTrainer.exe"
+    [[ -n "$found" ]] || die "Package is missing $name next to VocalTrainer.exe"
 }
 
 require_qml() {
@@ -1100,10 +1100,10 @@ write_package_readme() {
         runtime_note="Qt is dynamically linked (LGPLv3). The Visual C++ and OpenMP runtime libraries are included."
     fi
     cat > "$PACKAGE_DIR/README.txt" <<EOF
-Singing Lessons Trainer
+Vocal Trainer
 Version $VERSION
 
-Run SingingLessonsTrainer.exe in this folder.
+Run VocalTrainer.exe in this folder.
 Keep the folder writable: settings.ini, statistics.json, and data\\records
 are stored in this folder. Reference templates are in data\\patterns.
 Leave qt.conf, the DLL files, and the qml, platforms,
@@ -1121,7 +1121,7 @@ make_zip() {
     # Windows Explorer rejects Unix extra fields, and it rejects the whole
     # archive when any entry name is longer than 259 bytes. Names are UTF-8
     # so Cyrillic lesson titles survive extraction.
-    "${PYTHON[@]}" - "$ZIP_PATH" "$parent/SingingLessonsTrainer" <<'PY'
+    "${PYTHON[@]}" - "$ZIP_PATH" "$parent/VocalTrainer" <<'PY'
 import os
 import sys
 import time
@@ -1224,11 +1224,11 @@ copy_bundled_data() {
 package_app() {
     local exe suffix=""
     exe="$(built_exe)" || die "Build finished but $APP_TARGET.exe was not found in $BUILD_DIR"
-    PACKAGE_DIR="$BUILD_DIR/package/SingingLessonsTrainer"
+    PACKAGE_DIR="$BUILD_DIR/package/VocalTrainer"
     local DATA_DIR="$PACKAGE_DIR"
     rm -rf "$BUILD_DIR/package"
     mkdir -p "$PACKAGE_DIR/licenses" "$DATA_DIR"
-    cp -a "$exe" "$PACKAGE_DIR/SingingLessonsTrainer.exe"
+    cp -a "$exe" "$PACKAGE_DIR/VocalTrainer.exe"
     cp -a "$PROJECT_ROOT/LICENSE" "$PACKAGE_DIR/LICENSE"
     cp -a "$PROJECT_ROOT/licenses/." "$PACKAGE_DIR/licenses/"
     cp -a "$PROJECT_ROOT/settings.ini" "$DATA_DIR/settings.ini"
@@ -1318,7 +1318,7 @@ package_app() {
     if [[ "$BUILD_TYPE" == "debug" ]]; then
         suffix="-debug"
     fi
-    ZIP_PATH="$BUILD_DIR/SingingLessonsTrainer-${VERSION}-win64${suffix}.zip"
+    ZIP_PATH="$BUILD_DIR/VocalTrainer-${VERSION}-win64${suffix}.zip"
     make_zip
 
     local dll_count
@@ -1330,7 +1330,7 @@ package_app() {
     echo "  Zip:    $ZIP_PATH"
     echo "  DLLs:   $dll_count"
     echo "============================================================"
-    echo "Extract the zip to a writable directory and run SingingLessonsTrainer.exe."
+    echo "Extract the zip to a writable directory and run VocalTrainer.exe."
 }
 
 main() {

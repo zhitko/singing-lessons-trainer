@@ -10,11 +10,13 @@
 #   ./scripts/convert_user_guide.sh              # convert all docs/*.md to DOCX + PDF
 #   ./scripts/convert_user_guide.sh --docx        # DOCX only
 #   ./scripts/convert_user_guide.sh --pdf         # PDF only
+#   ./scripts/convert_user_guide.sh docs/a.md     # convert only the named files
 #   ./scripts/convert_user_guide.sh --help        # show this message
 #
 # Output (next to each source file):
-#   docs/<name>.docx
-#   docs/<name>.pdf
+#   docs/VocalTrainer_<version>_<name>.docx
+#   docs/VocalTrainer_<version>_<name>.pdf
+# Version comes from project(vocal-trainer VERSION ...) in CMakeLists.txt.
 #
 # Requirements:
 #   - Docker (or Podman with docker-compatible alias)
@@ -43,6 +45,9 @@ PROJECT_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
 
 DOCS_DIR="$PROJECT_DIR/docs"
 CACHE_ROOT="$DOCS_DIR/.convert_cache"
+APP_NAME="VocalTrainer"
+VERSION="$(sed -n 's/^project(.*VERSION[[:space:]]\([0-9][.0-9]*\).*/\1/p' "$PROJECT_DIR/CMakeLists.txt" | head -1)"
+[[ -n "$VERSION" ]] || VERSION="0"
 DOCKER_IMAGE="pandoc/latex:latest"
 MERMAID_IMAGE="minlag/mermaid-cli:latest"
 # Host DejaVu fonts (Latin + Cyrillic). Override with FONTS_DIR if needed.
@@ -55,9 +60,10 @@ PREPROCESS_PY="$SCRIPT_DIR/mermaid_preprocess.py"
 
 do_docx=false
 do_pdf=false
+REQUESTED_FILES=()
 
 usage() {
-    sed -n '3,33p' "$0"
+    sed -n '3,39p' "$0"
     exit 0
 }
 
@@ -71,12 +77,19 @@ else
             --docx) do_docx=true ;;
             --pdf)  do_pdf=true  ;;
             --help) usage        ;;
-            *)
+            -*)
                 echo "Unknown option: $arg"
                 usage
                 ;;
+            *)
+                REQUESTED_FILES+=("$arg")
+                ;;
         esac
     done
+    if ! $do_docx && ! $do_pdf; then
+        do_docx=true
+        do_pdf=true
+    fi
 fi
 
 # --- Pre-flight checks ---
@@ -96,9 +109,23 @@ if [[ ! -d "$DOCS_DIR" ]]; then
     exit 1
 fi
 
-mapfile -t MD_FILES < <(
-    find "$DOCS_DIR" -type f -name '*.md' ! -path '*/screenshots/*' ! -path '*/.convert_cache/*' | sort
-)
+if [[ ${#REQUESTED_FILES[@]} -gt 0 ]]; then
+    MD_FILES=()
+    for f in "${REQUESTED_FILES[@]}"; do
+        if [[ -f "$f" ]]; then
+            MD_FILES+=("$(cd "$(dirname "$f")" && pwd)/$(basename "$f")")
+        elif [[ -f "$DOCS_DIR/$f" ]]; then
+            MD_FILES+=("$DOCS_DIR/$f")
+        else
+            echo "Error: Markdown file not found: $f"
+            exit 1
+        fi
+    done
+else
+    mapfile -t MD_FILES < <(
+        find "$DOCS_DIR" -type f -name '*.md' ! -path '*/screenshots/*' ! -path '*/.convert_cache/*' | sort
+    )
+fi
 
 if [[ ${#MD_FILES[@]} -eq 0 ]]; then
     echo "Error: no Markdown files found under $DOCS_DIR"
@@ -166,6 +193,35 @@ preprocess_md() {
         --fonts-dir "$HOST_FONTS_DIR"
 }
 
+# systemd's cgroup driver sometimes drops the dbus call when many containers
+# start at once ("Message recipient disconnected from message bus"). Retry
+# only that failure; a real pandoc error should surface immediately.
+docker_run() {
+    local attempt=1
+    local max=4
+    local delay=3
+    local status log
+
+    while true; do
+        log="$(mktemp)"
+        if docker "$@" 2> >(tee "$log" >&2); then
+            rm -f "$log"
+            return 0
+        else
+            status=$?
+        fi
+        if (( attempt >= max )) || ! grep -qE 'Message recipient disconnected|unable to apply cgroup|failed to create shim' "$log"; then
+            rm -f "$log"
+            return "$status"
+        fi
+        rm -f "$log"
+        echo "  Docker cgroup setup failed; retrying in ${delay}s (attempt $((attempt + 1))/$max) ..." >&2
+        sleep "$delay"
+        attempt=$((attempt + 1))
+        delay=$((delay * 2))
+    done
+}
+
 # --- Helper: run pandoc inside the container ---
 # md_abs: processed markdown (often under .convert_cache)
 # cache_dir: directory containing that markdown + diagram images
@@ -180,7 +236,7 @@ run_pandoc() {
     local md_name
     md_name="$(basename "$md_abs")"
 
-    docker run --rm \
+    docker_run run --rm \
         --user "$(id -u):$(id -g)" \
         -e HOME=/tmp \
         -e XDG_CACHE_HOME=/tmp/.cache \
@@ -205,7 +261,22 @@ run_pandoc() {
             "$@"
 }
 
+# docs/quick_guide_ru.md -> VocalTrainer_0.1.0_quick_guide_ru.pdf
+output_rel() {
+    local stem="$1"
+    local ext="$2"
+    local dir base
+    dir="$(dirname "$stem")"
+    base="$(basename "$stem")"
+    if [[ "$dir" == "." ]]; then
+        printf '%s' "${APP_NAME}_${VERSION}_${base}.${ext}"
+    else
+        printf '%s' "${dir}/${APP_NAME}_${VERSION}_${base}.${ext}"
+    fi
+}
+
 echo "Found ${#MD_FILES[@]} Markdown file(s) under docs/"
+echo "Output prefix: ${APP_NAME}_${VERSION}_"
 
 for md in "${MD_FILES[@]}"; do
     rel="${md#"$DOCS_DIR"/}"
@@ -217,6 +288,8 @@ for md in "${MD_FILES[@]}"; do
     if [[ "$rel" == *_ru.md ]]; then
         toc_title="Содержание"
     fi
+    docx_rel="$(output_rel "$stem" docx)"
+    pdf_rel="$(output_rel "$stem" pdf)"
 
     echo ""
     echo "==> $rel"
@@ -226,12 +299,15 @@ for md in "${MD_FILES[@]}"; do
         docx_md="$(preprocess_md "$md" "$stem_safe" svg)"
         docx_cache="$(dirname "$docx_md")"
         echo "  Converting to DOCX ..."
-        run_pandoc "$docx_md" "$docx_cache" "${stem}.docx" "$title" "$toc_title" --to docx
+        run_pandoc "$docx_md" "$docx_cache" "$docx_rel" "$title" "$toc_title" --to docx
         echo "  Converting diagrams to native Word shapes ..."
-        python3 "$SCRIPT_DIR/mermaid_to_word.py" "$DOCS_DIR/${stem}.docx" --svg-dir "$docx_cache"
+        python3 "$SCRIPT_DIR/mermaid_to_word.py" "$DOCS_DIR/$docx_rel" --svg-dir "$docx_cache"
         echo "  Filling table of contents ..."
-        python3 "$SCRIPT_DIR/populate_docx_toc.py" "$DOCS_DIR/${stem}.docx" --toc-depth 3 --toc-title "$toc_title"
-        echo "  -> $DOCS_DIR/${stem}.docx"
+        python3 "$SCRIPT_DIR/populate_docx_toc.py" "$DOCS_DIR/$docx_rel" --toc-depth 3 --toc-title "$toc_title"
+        if [[ "$docx_rel" != "${stem}.docx" ]]; then
+            rm -f "$DOCS_DIR/${stem}.docx"
+        fi
+        echo "  -> $DOCS_DIR/$docx_rel"
     fi
 
     if $do_pdf; then
@@ -239,7 +315,7 @@ for md in "${MD_FILES[@]}"; do
         pdf_md="$(preprocess_md "$md" "$stem_safe" pdf)"
         pdf_cache="$(dirname "$pdf_md")"
         echo "  Converting to PDF ..."
-        run_pandoc "$pdf_md" "$pdf_cache" "${stem}.pdf" "$title" "$toc_title" \
+        run_pandoc "$pdf_md" "$pdf_cache" "$pdf_rel" "$title" "$toc_title" \
             --to pdf \
             --pdf-engine=lualatex \
             -V mainfont="DejaVu Serif" \
@@ -250,7 +326,10 @@ for md in "${MD_FILES[@]}"; do
             -V colorlinks=true \
             -V linkcolor=blue \
             --include-in-header="/scripts/pdf_header.tex"
-        echo "  -> $DOCS_DIR/${stem}.pdf"
+        if [[ "$pdf_rel" != "${stem}.pdf" ]]; then
+            rm -f "$DOCS_DIR/${stem}.pdf"
+        fi
+        echo "  -> $DOCS_DIR/$pdf_rel"
     fi
 done
 

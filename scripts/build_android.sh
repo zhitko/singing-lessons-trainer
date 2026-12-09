@@ -117,7 +117,7 @@ build_abi() {
         -DANDROID_SDK_ROOT="$ANDROID_SDK" \
         "${SIGN_CMAKE_ARGS[@]}"
 
-    cmake --build "$BUILD_DIR" --target appsinging-lessons-trainer -- -j"$(nproc)"
+    cmake --build "$BUILD_DIR" --target vocal-trainer -- -j"$(nproc)"
 
     echo ""
     echo "  ABI $CMAKE_ABI build complete. Artifacts in: $BUILD_DIR"
@@ -180,7 +180,7 @@ found=0
 for artifact in \
     "$BUILD_DIR/android-build/build/outputs/apk/debug/android-build-debug.apk" \
     "$BUILD_DIR/android-build/build/outputs/apk/release/android-build-release.apk" \
-    "$BUILD_DIR/android-build/appsinging-lessons-trainer.apk" \
+    "$BUILD_DIR/android-build/vocal-trainer.apk" \
     "$BUILD_DIR/android-build/build/outputs/bundle/debug/android-build-debug.aab" \
     "$BUILD_DIR/android-build/build/outputs/bundle/release/android-build-release.aab"
 do
@@ -232,7 +232,7 @@ AAB_CHECK=""
 for artifact in \
     "$BUILD_DIR/android-build/build/outputs/apk/${BUILD_TYPE}/android-build-${BUILD_TYPE}.apk" \
     "$BUILD_DIR/android-build/build/outputs/apk/${BUILD_TYPE}/android-build-${BUILD_TYPE}-unsigned.apk" \
-    "$BUILD_DIR/android-build/appsinging-lessons-trainer.apk"
+    "$BUILD_DIR/android-build/vocal-trainer.apk"
 do
     if [[ -f "$artifact" ]]; then
         APK_CHECK="$artifact"

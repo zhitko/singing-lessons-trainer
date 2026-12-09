@@ -245,7 +245,7 @@ public:
      * Android: writable AppDataLocation for this package id, where startup
      * extracts bundled assets.
      * On Linux and macOS the organization (by.intoncore) and application
-     * (SingingLessonsTrainer) names keep this data separate from Inton Trainer 2.
+     * (VocalTrainer) names keep this data separate from Inton Trainer 2.
      */
     static QString getAppDataDir();
 

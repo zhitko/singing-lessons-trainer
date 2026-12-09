@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Capture the Singing Lessons Trainer screens used by the user guides.
+"""Capture the Vocal Trainer screens used by the user guides.
 
 Run from a desktop session, after the app has been built:
 
@@ -49,7 +49,7 @@ DOCS = os.path.dirname(os.path.abspath(__file__))
 PROJECT = os.path.dirname(DOCS)
 BUILD = os.path.join(PROJECT, "build")
 IMAGES = os.path.join(DOCS, "images", LANG)
-DATA_REL = os.path.join("by.intoncore", "SingingLessonsTrainer")
+DATA_REL = os.path.join("by.intoncore", "VocalTrainer")
 # Bundled primary color, stainless steel, used by the round lesson button.
 STEEL = (0x53, 0x5F, 0x70)
 # The take curve. A few percent of pitch bend keeps both lines visible.
@@ -77,7 +77,7 @@ def run(args, check=True):
 
 def qt_library_dir():
     """Directory with libQt6Multimedia. The binary's old Qt path may be gone."""
-    binary = os.path.join(BUILD, "appsinging-lessons-trainer")
+    binary = os.path.join(BUILD, "vocal-trainer")
     linked = run(["readelf", "-d", binary], check=False)
     for line in linked.stdout.splitlines():
         if "RUNPATH" not in line and "RPATH" not in line:
@@ -139,10 +139,10 @@ def write_near_copy(source, dest):
 
 
 def prepare_sandbox(root):
-    binary = os.path.join(BUILD, "appsinging-lessons-trainer")
+    binary = os.path.join(BUILD, "vocal-trainer")
     if not os.path.isfile(binary):
         raise SystemExit(f"build the app first: {binary} is missing")
-    destination = os.path.join(root, "appsinging-lessons-trainer")
+    destination = os.path.join(root, "vocal-trainer")
     shutil.copy2(binary, destination)
     os.chmod(destination, 0o755)
     for name in ("inton-trainer-2_en.qm", "inton-trainer-2_ru.qm"):
@@ -366,7 +366,7 @@ def publish(path):
 class App:
     def __init__(self, root):
         self.root = root
-        self.exe = os.path.join(root, "appsinging-lessons-trainer")
+        self.exe = os.path.join(root, "vocal-trainer")
         self.shots = os.path.join(root, "shots")
         os.makedirs(self.shots, exist_ok=True)
         self.proc = None

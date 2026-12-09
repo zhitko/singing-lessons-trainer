@@ -10,9 +10,9 @@ Install identity (distinct from Inton Trainer 2):
 - Russian name: Вокальный тренажер
 - Short name: VT
 - Android package: `by.intoncore.singinglessonstrainer` (`versionCode` 1)
-- CMake project / target: `singing-lessons-trainer` / `appsinging-lessons-trainer`
-- Settings organization / application: `by.intoncore` / `SingingLessonsTrainer`
-- Writable data: beside `SingingLessonsTrainer.exe` on Windows (`settings.ini`, `data/patterns`, `data/records`); `<executable directory>/by.intoncore/SingingLessonsTrainer` on Linux (AppImage: that directory beside the image); Android: this package's AppDataLocation
+- CMake project and target: `vocal-trainer`
+- Settings organization / application: `by.intoncore` / `VocalTrainer`
+- Writable data: beside `VocalTrainer.exe` on Windows (`settings.ini`, `data/patterns`, `data/records`); `<executable directory>/by.intoncore/VocalTrainer` on Linux (AppImage: that directory beside the image); Android: this package's AppDataLocation
 
 No prebuilt packages are published yet.
 
@@ -233,7 +233,7 @@ cd 3rdparty/ten-vad && git checkout 22a3bcd && cd ../..
 mkdir build
 cd build
 cmake ..
-cmake --build . --target appsinging-lessons-trainer -- -j2
+cmake --build . --target vocal-trainer -- -j2
 ```
 
 #### Scoring regression tests (desktop)
@@ -263,7 +263,7 @@ QT_ROOT="$HOME/Qt/6.12.1" ./scripts/build_appimage.sh release
 The image is written to:
 
 ```
-build_appimage/SingingLessonsTrainer-<version>-x86_64.AppImage
+build_appimage/VocalTrainer-<version>-x86_64.AppImage
 ```
 
 Keep that file in a writable directory. On first launch the app copies `settings.ini` and `data/patterns` beside it. `statistics.json` and `data/records` stay there.
@@ -299,16 +299,16 @@ first. Qt's downloadable Windows-hosted compiler is not a native Linux cross com
 The zip is written to:
 
 ```
-build_windows/SingingLessonsTrainer-<version>-win64.zip
+build_windows/VocalTrainer-<version>-win64.zip
 ```
 
-Extract it to a writable directory and run `SingingLessonsTrainer.exe`. Settings, recordings, and the reference templates in `data/patterns` are stored in that folder, beside the program.
+Extract it to a writable directory and run `VocalTrainer.exe`. Settings, recordings, and the reference templates in `data/patterns` are stored in that folder, beside the program.
 
 To compile on Windows without packaging, from a Visual Studio 2022 x64 prompt:
 
 ```bash
 cmake -G "Visual Studio 17 2022" -A x64 -S . -B build
-cmake --build build --config Release --target appsinging-lessons-trainer
+cmake --build build --config Release --target vocal-trainer
 ```
 
 #### Android (arm64-v8a)
@@ -347,15 +347,15 @@ Use `--logcat` mode to stream logs from a running device:
 
 After building, the executable will be located in the build directory:
 
-- **Linux**: `./appsinging-lessons-trainer`
-- **Windows**: `Release\appsinging-lessons-trainer.exe`
+- **Linux**: `./vocal-trainer`
+- **Windows**: `Release\vocal-trainer.exe`
 
 Packaging scripts write:
 
-- **Windows**: `SingingLessonsTrainer-<version>-win64.zip` (portable; unzip and run `SingingLessonsTrainer.exe`)
-- **Linux**: `SingingLessonsTrainer-<version>-x86_64.AppImage` (make it executable and run it)
+- **Windows**: `VocalTrainer-<version>-win64.zip` (portable; unzip and run `VocalTrainer.exe`)
+- **Linux**: `VocalTrainer-<version>-x86_64.AppImage` (make it executable and run it)
 
-Desktop settings for a local Linux build are in `build/by.intoncore/SingingLessonsTrainer`. A Windows build keeps them beside the executable.
+Desktop settings for a local Linux build are in `build/by.intoncore/VocalTrainer`. A Windows build keeps them beside the executable.
 
 ---
 

@@ -44,7 +44,7 @@
             </intent-filter>
 
             <!-- androiddeployqt injects android.app.lib_name automatically -->
-            <meta-data android:name="android.app.lib_name" android:value="appsinging-lessons-trainer"/>
+            <meta-data android:name="android.app.lib_name" android:value="vocal-trainer"/>
             <meta-data android:name="android.app.extract_android_style" android:value="minimal"/>
         </activity>
     </application>

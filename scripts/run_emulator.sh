@@ -442,7 +442,7 @@ find_apk() {
         for path in \
             "$build_dir/android-build/build/outputs/apk/debug/android-build-debug.apk" \
             "$build_dir/android-build/build/outputs/apk/release/android-build-release.apk" \
-            "$build_dir/android-build/appsinging-lessons-trainer.apk" \
+            "$build_dir/android-build/vocal-trainer.apk" \
             "$build_dir/android-build/build/outputs/apk/release/android-build-release-unsigned.apk"; do
             if [[ -f "$path" ]]; then
                 echo "$path"

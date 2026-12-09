@@ -72,7 +72,41 @@ def render_mermaid(
     if puppeteer_config and puppeteer_config.is_file():
         cmd += ["-p", "/config/puppeteer.json"]
 
-    subprocess.run(cmd, check=True, capture_output=True, text=True)
+    _docker_run(cmd)
+
+
+def _docker_run(cmd: list[str]) -> None:
+    """Retry transient systemd cgroup/dbus failures from `docker run`."""
+    import time
+
+    delay = 3
+    last_err: subprocess.CalledProcessError | None = None
+    for attempt in range(1, 5):
+        try:
+            subprocess.run(cmd, check=True, capture_output=True, text=True)
+            return
+        except subprocess.CalledProcessError as exc:
+            last_err = exc
+            blob = f"{exc.stderr or ''}\n{exc.stdout or ''}"
+            transient = (
+                "Message recipient disconnected" in blob
+                or "unable to apply cgroup" in blob
+                or "failed to create shim" in blob
+            )
+            if attempt == 4 or not transient:
+                if exc.stderr:
+                    print(exc.stderr, file=sys.stderr)
+                raise
+            print(
+                f"    Docker cgroup setup failed; retrying in {delay}s "
+                f"(attempt {attempt + 1}/4) ...",
+                file=sys.stderr,
+                flush=True,
+            )
+            time.sleep(delay)
+            delay *= 2
+    if last_err is not None:
+        raise last_err
 
 
 def _uid_gid() -> str:

@@ -1,8 +1,8 @@
 # Android Build Guide — Vocal Trainer
 
-Package id: `by.intoncore.singinglessonstrainer`. Native library: `libappsinging-lessons-trainer_<abi>.so`. Launcher name: Vocal Trainer, and Вокальный тренажер when the device language is Russian (`android/res/values/strings.xml`, `android/res/values-ru/strings.xml`). Short name: VT. `versionName` `0.1.0`, `versionCode` 1. This id is distinct from Inton Trainer 2 (`by.intoncore.intontrainer2`) and cannot change after the first Play upload.
+Package id: `by.intoncore.singinglessonstrainer`. Native library: `libvocal-trainer_<abi>.so`. Launcher name: Vocal Trainer, and Вокальный тренажер when the device language is Russian (`android/res/values/strings.xml`, `android/res/values-ru/strings.xml`). Short name: VT. `versionName` `0.1.0`, `versionCode` 1. This id is distinct from Inton Trainer 2 (`by.intoncore.intontrainer2`) and cannot change after the first Play upload.
 
-Build the CMake target `appsinging-lessons-trainer`. The release history below the versioning section describes the other product, Inton Trainer 2 (Chinese). Do not reuse that package id, those Play listings, or that privacy-policy URL. The listing for this app is `packaging/google-play/store-listing.md`. This app is not on Google Play.
+Build the CMake target `vocal-trainer`. The release history below the versioning section describes the other product, Inton Trainer 2 (Chinese). Do not reuse that package id, those Play listings, or that privacy-policy URL. The listing for this app is `packaging/google-play/store-listing.md`. This app is not on Google Play.
 
 Lesson files under `data/patterns` keep Boris Lobanov's folder names and file names, including Cyrillic and Belarusian. CMake copies that tree into `android/assets` with `copy_directory`. Do not transliterate those names: the app opens the WAV files by the names it finds on disk. Sibling `.sfk` files are Sound Forge peak sidecars. The app does not parse them; they are packaged only so the lesson tree stays intact. WAV cue and label chunks inside the WAV files are what the trainer reads.
 
@@ -34,7 +34,7 @@ Default bump is **PATCH** unless the release notes call for minor or major. Ever
 ### Next Play upload
 
 1. Choose the next semver (PATCH unless a MINOR/MAJOR is warranted).
-2. Update `CMakeLists.txt`: `project(singing-lessons-trainer VERSION x.y.z)` and `QT_ANDROID_VERSION_CODE` (previous + 1). Current tree is `0.1.0` / `versionCode` 1.
+2. Update `CMakeLists.txt`: `project(vocal-trainer VERSION x.y.z)` and `QT_ANDROID_VERSION_CODE` (previous + 1). Current tree is `0.1.0` / `versionCode` 1.
 3. Record the row in the table above. Update the version line in this intro.
 4. Add English and Russian **What’s new** for that version in `packaging/google-play/store-listing.md`.
 5. Commit the version bump, then create an annotated tag on that commit:
@@ -95,7 +95,7 @@ Play Store uploads should use **arm64-v8a only**.
 ./scripts/build_android.sh arm64-v8a release
 ```
 
-The script configures CMake, compiles `appsinging-lessons-trainer`, then packages both Qt targets: **`apk`** (sideload / emulator) and **`aab`** (Play). Gradle uses JDK 21 via `GRADLE_OPTS`.
+The script configures CMake, compiles `vocal-trainer`, then packages both Qt targets: **`apk`** (sideload / emulator) and **`aab`** (Play). Gradle uses JDK 21 via `GRADLE_OPTS`.
 
 If a manual `cmake --build ... --target apk` reports that Gradle is using
 Java 11, export both variables before retrying:
@@ -253,7 +253,7 @@ cmake \
   -DCMAKE_BUILD_TYPE=Release \
   -DANDROID_SDK_ROOT="$HOME/Android/Sdk"
 
-cmake --build build_android_arm64-v8a --target appsinging-lessons-trainer -- -j"$(nproc)"
+cmake --build build_android_arm64-v8a --target vocal-trainer -- -j"$(nproc)"
 cmake --build build_android_arm64-v8a --target apk -- -j"$(nproc)"
 cmake --build build_android_arm64-v8a --target aab -- -j"$(nproc)"
 ```
@@ -302,7 +302,7 @@ What the repo does:
 1. `android/build.gradle` (copied from the Qt 6.12.1 template, then customized)
    sets `android.buildTypes.release.ndk.debugSymbolLevel = 'FULL'`.
 2. `CMakeLists.txt` adds `-g` to Android **Release** objects so DWARF exists
-   for `libappsinging-lessons-trainer_<abi>.so` (and SPTK objects compiled in this
+   for `libvocal-trainer_<abi>.so` (and SPTK objects compiled in this
    tree). RelWithDebInfo already has `-g`. Gradle still **strips** the `.so`
    files that ship inside the APK/AAB; the extra data goes into AAB metadata.
 3. `scripts/build_android.sh` prints the `com.android.tools.build.debugsymbols`
@@ -334,7 +334,7 @@ a ZIP by hand and upload it under App bundle explorer:
 ABI=arm64-v8a
 BUILD_DIR=build_android_${ABI}
 mkdir -p "/tmp/native-debug-symbols/${ABI}"
-cp "$BUILD_DIR"/libappsinging-lessons-trainer_${ABI}.so "/tmp/native-debug-symbols/${ABI}/"
+cp "$BUILD_DIR"/libvocal-trainer_${ABI}.so "/tmp/native-debug-symbols/${ABI}/"
 (cd /tmp/native-debug-symbols && zip -r native-debug-symbols.zip "${ABI}")
 ```
 
@@ -362,9 +362,9 @@ What the repo does:
 
 1. **ELF 16 KB alignment (NDK r27).** NDK r28+ aligns by default; r27 does
    not. `CMakeLists.txt` adds `-Wl,-z,max-page-size=16384` and
-   `-Wl,-z,common-page-size=16384` to `appsinging-lessons-trainer`.
+   `-Wl,-z,common-page-size=16384` to `vocal-trainer`.
    `scripts/build_android.sh` also passes `-DANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES=ON`.
-   SPTK and alglib are statically linked into `libappsinging-lessons-trainer_<abi>.so`,
+   SPTK and alglib are statically linked into `libvocal-trainer_<abi>.so`,
    so they inherit that alignment. There is no `PAGE_SIZE` / `4096` hard-coding
    in app code.
 2. **Uncompressed JNI libs (AGP 9.2.1).** The Qt 6.12.1 template sets
@@ -436,7 +436,7 @@ On Android, `CMakeLists.txt` copies `settings.ini` and `data/` into `android/ass
 - Portrait only (`android:screenOrientation="portrait"`)
 - Min SDK 26, target / compile SDK 36
 - Version placeholders `%%INSERT_VERSION_CODE%%` / `%%INSERT_VERSION_NAME%%` (filled from CMake: `QT_ANDROID_VERSION_CODE` and `PROJECT_VERSION`). This tree is `0.1.0` / `versionCode` 1.
-- `<meta-data android:name="android.app.lib_name" android:value="appsinging-lessons-trainer"/>` is set **manually**
+- `<meta-data android:name="android.app.lib_name" android:value="vocal-trainer"/>` is set **manually**
 - Launcher icon: `@mipmap/ic_launcher`
 - Round launcher icon: `@mipmap/ic_launcher_round`
 - Launcher label: `@string/app_name` (`Vocal Trainer`, Russian `Вокальный тренажер`). Short name `VT` is `@string/app_short_name`

@@ -22,21 +22,21 @@
 #
 # The image runs on systems whose glibc is at least as new as the build
 # machine. Keep the file in a writable directory. On first launch the app
-# copies settings.ini and data/patterns into by.intoncore/SingingLessonsTrainer
+# copies settings.ini and data/patterns into by.intoncore/VocalTrainer
 # beside the AppImage; settings.ini, statistics.json, and data/records stay
 # there, separate from Inton Trainer 2. The microphone uses the host
 # PulseAudio or PipeWire library.
 #
 # Output:
-#   build_appimage/SingingLessonsTrainer-<version>-x86_64.AppImage
+#   build_appimage/VocalTrainer-<version>-x86_64.AppImage
 # =============================================================================
 
 set -euo pipefail
 
 QT_ROOT="${QT_ROOT:-$HOME/Qt/6.12.1}"
 QT_LINUX="${QT_LINUX:-$QT_ROOT/gcc_64}"
-APP_TARGET="appsinging-lessons-trainer"
-DESKTOP_ID="by.intontrainer.SingingLessonsTrainer"
+APP_TARGET="vocal-trainer"
+DESKTOP_ID="by.intontrainer.VocalTrainer"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 
@@ -62,7 +62,7 @@ Builds an x86_64 AppImage with Qt, QML modules, the FFmpeg multimedia
 plugin, the OpenMP runtime, settings.ini, and reference recordings.
 
 Output:
-  build_appimage/SingingLessonsTrainer-<version>-x86_64.AppImage
+  build_appimage/VocalTrainer-<version>-x86_64.AppImage
 
 See the header of scripts/build_appimage.sh for environment variables.
 EOF
@@ -361,7 +361,7 @@ package_appimage() {
     produced="$(find "$OUT_DIR" -maxdepth 1 -name '*.AppImage' -newer "$marker" -print -quit)"
     [[ -n "$produced" ]] || die "linuxdeploy did not write an AppImage"
 
-    FINAL_IMAGE="$OUT_DIR/SingingLessonsTrainer-${VERSION}-x86_64.AppImage"
+    FINAL_IMAGE="$OUT_DIR/VocalTrainer-${VERSION}-x86_64.AppImage"
     if [[ "$produced" != "$FINAL_IMAGE" ]]; then
         mv -f "$produced" "$FINAL_IMAGE"
     fi

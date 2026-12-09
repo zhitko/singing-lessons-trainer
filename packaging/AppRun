@@ -3,4 +3,4 @@
 # qt.conf, plugins, and translations from usr/bin.
 set -eu
 here=$(dirname "$(readlink -f "$0")")
-exec "$here/usr/bin/appsinging-lessons-trainer" "$@"
+exec "$here/usr/bin/vocal-trainer" "$@"

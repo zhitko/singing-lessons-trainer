@@ -28,9 +28,9 @@ The app needs a microphone and audio output. On Android it requires Android 8 or
 
 How to run a build you already have:
 
-- Windows. Unzip the archive into a folder you can write to, then run `SingingLessonsTrainer.exe`. Settings, statistics, and recordings stay in that folder: `settings.ini`, `statistics.json`, `data/patterns`, `data/records`.
-- Linux, AppImage. Mark the file executable and run it. If the folder that holds the image is writable, data is copied to `by.intoncore/SingingLessonsTrainer` next to the image. If that folder is read-only, the app uses the Qt system data directory.
-- Linux, a local build. Data is stored in `by.intoncore/SingingLessonsTrainer` next to the executable.
+- Windows. Unzip the archive into a folder you can write to, then run `VocalTrainer.exe`. Settings, statistics, and recordings stay in that folder: `settings.ini`, `statistics.json`, `data/patterns`, `data/records`.
+- Linux, AppImage. Mark the file executable and run it. If the folder that holds the image is writable, data is copied to `by.intoncore/VocalTrainer` next to the image. If that folder is read-only, the app uses the Qt system data directory.
+- Linux, a local build. Data is stored in `by.intoncore/VocalTrainer` next to the executable.
 - Android. Data stays in this package's private storage. Practice does not need a network connection, and recordings are not uploaded.
 
 Building from source is described in `README.md`. On the first AppImage launch the app copies `settings.ini` and `data/patterns` when those copies are not there yet.

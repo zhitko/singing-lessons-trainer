@@ -2,13 +2,13 @@ cmake_minimum_required(VERSION 3.16)
 
 # versionName. Bump with QT_ANDROID_VERSION_CODE for each Play upload.
 # See scripts/android_build_guide.md (Release versioning).
-project(singing-lessons-trainer VERSION 0.1.0 LANGUAGES CXX)
+project(vocal-trainer VERSION 0.1.0 LANGUAGES CXX)
 
 # Install identity, distinct from Inton Trainer 2 so the two apps can be
 # installed side by side. APP_ORGANIZATION / APP_APPLICATION are also the
 # Qt settings organization and application name (see main.cpp).
 set(APP_ORGANIZATION "by.intoncore")
-set(APP_APPLICATION "SingingLessonsTrainer")
+set(APP_APPLICATION "VocalTrainer")
 set(APP_DISPLAY_NAME "Vocal Trainer")
 set(APP_DISPLAY_NAME_RU "Вокальный тренажер")
 set(APP_SHORT_NAME "VT")
@@ -96,7 +96,7 @@ endif()
 
 qt_standard_project_setup(REQUIRES 6.12.1 I18N_TRANSLATED_LANGUAGES en ru)
 
-qt_add_executable(appsinging-lessons-trainer
+qt_add_executable(vocal-trainer
     main.cpp
     src/mingw_libstdcxx_compat.cpp
     src/api/audioapi.h
@@ -146,7 +146,7 @@ qt_add_executable(appsinging-lessons-trainer
     src/services/helpers/fileLogger.h
 )
 
-target_include_directories(appsinging-lessons-trainer PRIVATE 
+target_include_directories(vocal-trainer PRIVATE 
     ${CMAKE_CURRENT_SOURCE_DIR}/src/api
     ${CMAKE_CURRENT_SOURCE_DIR}/src/services
     ${CMAKE_CURRENT_SOURCE_DIR}/3rdparty/alglib-cpp/src
@@ -195,7 +195,7 @@ else()
     )
 endif()
 
-target_link_libraries(appsinging-lessons-trainer PRIVATE singing_alglib)
+target_link_libraries(vocal-trainer PRIVATE singing_alglib)
 
 set(SPTK_BUILD_COMMANDS OFF CACHE BOOL "Build SPTK commands" FORCE)
 add_subdirectory(3rdparty/SPTK)
@@ -210,7 +210,7 @@ set(qml_singletons
 set_source_files_properties(${qml_singletons}
     PROPERTIES QT_QML_SINGLETON_TYPE TRUE)
 
-qt_add_qml_module(appsinging-lessons-trainer
+qt_add_qml_module(vocal-trainer
     URI inton-trainer-2
     VERSION 1.0
     QML_FILES
@@ -296,7 +296,7 @@ qt_add_qml_module(appsinging-lessons-trainer
         3rdparty/SPTK/third_party/GETOPT/LICENSE
 )
 
-qt_add_translations(appsinging-lessons-trainer
+qt_add_translations(vocal-trainer
     TS_FILES
         i18n/inton-trainer-2_en.ts
         i18n/inton-trainer-2_ru.ts
@@ -305,20 +305,20 @@ qt_add_translations(appsinging-lessons-trainer
 )
 
 if(WIN32)
-    target_sources(appsinging-lessons-trainer PRIVATE res/icons/intontrainer.rc)
+    target_sources(vocal-trainer PRIVATE res/icons/intontrainer.rc)
     configure_file(packaging/windows-version.rc.in
         "${CMAKE_CURRENT_BINARY_DIR}/windows-version.rc" @ONLY)
-    target_sources(appsinging-lessons-trainer PRIVATE
+    target_sources(vocal-trainer PRIVATE
         "${CMAKE_CURRENT_BINARY_DIR}/windows-version.rc")
 endif()
 
 if(APPLE)
     set_source_files_properties(res/icons/intontrainer.icns
         PROPERTIES MACOSX_PACKAGE_LOCATION Resources)
-    target_sources(appsinging-lessons-trainer PRIVATE res/icons/intontrainer.icns)
+    target_sources(vocal-trainer PRIVATE res/icons/intontrainer.icns)
 endif()
 
-set_target_properties(appsinging-lessons-trainer PROPERTIES
+set_target_properties(vocal-trainer PROPERTIES
     MACOSX_BUNDLE_BUNDLE_VERSION ${PROJECT_VERSION}
     MACOSX_BUNDLE_SHORT_VERSION_STRING ${PROJECT_VERSION_MAJOR}.${PROJECT_VERSION_MINOR}
     MACOSX_BUNDLE_ICON_FILE intontrainer.icns
@@ -330,14 +330,14 @@ set_property(SOURCE main.cpp APPEND PROPERTY
     COMPILE_DEFINITIONS PROJECT_VERSION="${PROJECT_VERSION}"
 )
 
-target_compile_definitions(appsinging-lessons-trainer PRIVATE
+target_compile_definitions(vocal-trainer PRIVATE
     APP_ORGANIZATION="${APP_ORGANIZATION}"
     APP_APPLICATION="${APP_APPLICATION}"
     APP_ORGANIZATION_DOMAIN="intoncore.by"
 )
 
 if(ANDROID)
-    set_target_properties(appsinging-lessons-trainer PROPERTIES
+    set_target_properties(vocal-trainer PROPERTIES
         QT_ANDROID_PACKAGE_SOURCE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/android"
         QT_ANDROID_TARGET_SDK_VERSION 36
         QT_ANDROID_COMPILE_SDK_VERSION 36
@@ -359,7 +359,7 @@ if(ANDROID)
     )
     # Google Play (API 35+ / 16 KB page size): ELF LOAD segments must be
     # 16 KB aligned. NDK r27 does not default to this (r28+ does).
-    target_link_options(appsinging-lessons-trainer PRIVATE
+    target_link_options(vocal-trainer PRIVATE
         "-Wl,-z,max-page-size=16384"
         "-Wl,-z,common-page-size=16384"
     )
@@ -367,12 +367,12 @@ endif()
 
 if(ANDROID)
     if(TARGET AndroidOMP)
-        target_compile_options(appsinging-lessons-trainer PRIVATE ${ANDROID_OMP_FLAGS})
-        target_link_libraries(appsinging-lessons-trainer
+        target_compile_options(vocal-trainer PRIVATE ${ANDROID_OMP_FLAGS})
+        target_link_libraries(vocal-trainer
             PRIVATE Qt6::Quick Qt6::Multimedia sptk AndroidOMP
         )
     else()
-        target_link_libraries(appsinging-lessons-trainer
+        target_link_libraries(vocal-trainer
             PRIVATE Qt6::Quick Qt6::Multimedia sptk
         )
     endif()
@@ -389,7 +389,7 @@ if(ANDROID)
         COMMENT "Copying settings.ini and data/ to APK assets"
     )
 else()
-    target_link_libraries(appsinging-lessons-trainer
+    target_link_libraries(vocal-trainer
         PRIVATE Qt6::Quick Qt6::Multimedia sptk OpenMP::OpenMP_CXX
     )
 
@@ -408,7 +408,7 @@ else()
     )
 endif()
 
-add_dependencies(appsinging-lessons-trainer copy_runtime_resources)
+add_dependencies(vocal-trainer copy_runtime_resources)
 
 include(CTest)
 if(BUILD_TESTING AND NOT ANDROID)
@@ -446,12 +446,12 @@ if(BUILD_TESTING AND NOT ANDROID)
 endif()
 
 include(GNUInstallDirs)
-install(TARGETS appsinging-lessons-trainer
+install(TARGETS vocal-trainer
     BUNDLE DESTINATION .
     LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
     RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
 )
-install(FILES packaging/by.intontrainer.SingingLessonsTrainer.desktop
+install(FILES packaging/by.intontrainer.VocalTrainer.desktop
     DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
 install(DIRECTORY res/icons/hicolor/
     DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor
